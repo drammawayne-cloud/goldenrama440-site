@@ -3,6 +3,10 @@ import {botCheck} from './bot-check.js?v=20261022-stay';
 import {goldenAccountCallback,passwordError,passwordHint,validEmail,accountError} from './account-policy.js?v=20261126-account2';
 const form=document.querySelector('form'),status=document.getElementById('status'),submit=form.querySelector('[type=submit]');
 let config,mode='signin',busy=false,retryAt=0;
+function finishSignIn(session){
+  if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(JSON.stringify({type:'golden-session',session}));status.textContent='Signed in. Returning to the app…';}
+  else status.textContent='Email verified. This sign-in page is for the Golden Rama app. Open My account on the website to sign in there.';
+}
 const email=()=>form.email.value.trim();
 function setBusy(value){busy=value;for(const button of form.querySelectorAll('button'))button.disabled=value;form.setAttribute('aria-busy',String(value));}
 async function auth(path,body){
@@ -36,8 +40,7 @@ form.onsubmit=async e=>{
     }
     const session=await auth('token?grant_type=password',{email:email(),password:form.password.value});
     form.password.value='';if(!session.access_token||!session.user?.email_confirmed_at)throw Error('Verify your email before signing in.');
-    if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(JSON.stringify({type:'golden-session',session}));status.textContent='Signed in. Returning to the app…';}
-    else status.textContent='This sign-in page is for the Golden Rama app. Open My account on the website to sign in there.';
+    finishSignIn(session);
   }catch(e){status.textContent=accountError(e);}finally{setBusy(false);}
 };
 async function requestEmail(recovery){
@@ -56,4 +59,4 @@ document.getElementById('register').onclick=()=>{if(!busy)setMode(mode==='signin
 document.getElementById('show-password').onclick=e=>{const visible=form.password.type==='password';form.password.type=visible?'text':'password';form.confirm_password.type=visible?'text':'password';e.currentTarget.textContent=visible?'Hide password':'Show password';e.currentTarget.setAttribute('aria-pressed',String(visible));};
 setMode('signin');
 
-void attachGoldenEmailCodes({host:document.querySelector('main'),form,signup:document.getElementById('register'),reset:document.getElementById('reset'),onSession:async session=>{if(!window.ReactNativeWebView)throw Error('Open the Golden Rama app to complete sign-in here.');window.ReactNativeWebView.postMessage(JSON.stringify({type:'golden-session',session}));status.textContent='Signed in. Returning to the app…';}});
+void attachGoldenEmailCodes({host:document.querySelector('main'),form,signup:document.getElementById('register'),reset:document.getElementById('reset'),onSession:finishSignIn});
