@@ -1,6 +1,6 @@
 import {openGoldenSignIn} from './golden-sign-in.js?v=20261128';
 import {accountIdentity} from './account-view.js?v=20261125-library1';
-import {siteFetch,clearSession} from './site-context.js?v=20261022-stay';
+import {siteFetch,clearSession} from './site-context.js?v=20261130-native';
 const root=document.querySelector('[data-golden-library]'),status=document.getElementById('post-status');
 let generation=0;
 const token=()=>sessionStorage.getItem('rr_artist_token')||'';

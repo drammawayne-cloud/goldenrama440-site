@@ -17,7 +17,7 @@ const sessions=createPersistentSession({persistent:window.localStorage,tab:windo
 }});
 export const saveSession=s=>sessions.save(s);
 export function clearSession(){const token=sessions.get()?.access_token;sessions.clear();if(token)config().then(c=>nativeFetch(c.supabaseUrl+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:c.publishableKey,Authorization:'Bearer '+token},keepalive:true})).catch(()=>{});}
-const freshToken=force=>sessions.token(force);
+const freshToken=force=>window.GoldenNativeAccount?.token&&['/post-now/','/owner/'].includes(location.pathname)?window.GoldenNativeAccount.token(force):sessions.token(force);
 export async function siteFetch(input,options={}){
  const target=apiURL(input);if(target.startsWith(apiOrigin+'/api/addon/')){const headers=new Headers(options.headers||{});headers.set('X-Rich-Row-Site',currentSite);if(headers.has('Authorization')){const t=await freshToken();if(t)headers.set('Authorization','Bearer '+t);else headers.delete('Authorization');}let r=await nativeFetch(target,{...options,headers,credentials:'omit',referrerPolicy:'no-referrer'});if(r.status===401&&headers.has('Authorization')){const t=await freshToken(true);if(t){headers.set('Authorization','Bearer '+t);r=await nativeFetch(target,{...options,headers,credentials:'omit',referrerPolicy:'no-referrer'});}}return r;}
  const r=await nativeFetch(input,options);if(r.ok&&String(input).includes('/auth/v1/token')){const s=await r.clone().json();saveSession(s);}return r;

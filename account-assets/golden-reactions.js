@@ -1,4 +1,4 @@
-import {siteFetch} from './site-context.js?v=20261022-stay';
+import {siteFetch} from './site-context.js?v=20261130-native';
 import {openGoldenSignIn} from './golden-sign-in.js?v=20261128';
 import {compactCount} from './reaction-format.js';
 const pendingKey='golden.pending-reaction.v1',states=new Map(),seen=new WeakSet();

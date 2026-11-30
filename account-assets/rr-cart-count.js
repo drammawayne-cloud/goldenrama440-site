@@ -1,4 +1,4 @@
-import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261022-stay';
+import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261130-native';
 import {cartCount,addToCart} from './rr-cart-state.js?v=20261022-stay';
 const allowed=new Set(['https://richrowrecords.com','https://www.richrowmusic.com','https://console.richrowrecords.com']);
 let origin=location.origin;allowed.add(origin);

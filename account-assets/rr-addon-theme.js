@@ -1,4 +1,4 @@
-import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261022-stay';
+import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261130-native';
 if(window.GoldenTheme){window.GoldenTheme.mount();}else{
 const root=document.documentElement;
 const key='rr-console-theme';

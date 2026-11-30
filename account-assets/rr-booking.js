@@ -1,4 +1,4 @@
-import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261022-stay';
+import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261130-native';
 import {addToCart,purchaseNow} from './rr-cart-state.js?v=20261022-stay';
 export async function bookingPage({main,el,api,button,field,choose,submit,login,getToken,title,say}){
  title('RICH ROW / SESSIONS','Make time for your sound.','Choose your department, date and session. Reserve with cash due at the session, or pay securely by card.');

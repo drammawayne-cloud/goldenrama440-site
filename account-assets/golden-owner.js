@@ -1,6 +1,6 @@
 import {openGoldenSignIn} from './golden-sign-in.js?v=20261128';
 import {accountIdentity} from './account-view.js?v=20261125-library1';
-import {siteFetch,clearSession} from './site-context.js?v=20261022-stay';
+import {siteFetch,clearSession} from './site-context.js?v=20261130-native';
 const root=document.querySelector('[data-golden-owner]');
 const token=()=>sessionStorage.getItem('rr_artist_token')||'';
 const el=(tag,attrs={},...children)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else if(k==='class')n.className=v;else if(k in n)n[k]=v;else n.setAttribute(k,v);}n.append(...children.flat().filter(v=>v!==null&&v!==undefined));return n;};

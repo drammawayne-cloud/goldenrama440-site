@@ -1,5 +1,5 @@
 import {passwordError} from './account-policy.js?v=20261126-account2';
-import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261022-stay';
+import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261130-native';
 // Real email verification: the URL alone never proves verification.
 // The account service must accept the token and confirm email_confirmed_at.
 export const accountDestination=(site,role)=>(role==='artist'?'/portal.html':'/account.html')+'?site='+encodeURIComponent(currentSite)+'&role='+encodeURIComponent(role);

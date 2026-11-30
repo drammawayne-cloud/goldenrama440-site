@@ -1,5 +1,5 @@
-import {openSignIn} from './shared-login.js?v=20261126-account2';
-import {apiOrigin,saveSession} from './site-context.js?v=20261022-stay';
+import {openSignIn} from './shared-login.js?v=20261130-code';
+import {apiOrigin,saveSession} from './site-context.js?v=20261130-native';
 import {botCheck} from './bot-check.js?v=20261022-stay';
 let configuration;
 export async function openGoldenSignIn({role='customer',onSuccess=async()=>{}}={}) {

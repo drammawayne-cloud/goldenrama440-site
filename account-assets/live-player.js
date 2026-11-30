@@ -1,4 +1,4 @@
-import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261022-stay';
+import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261130-native';
 import {mountMediaPlayer} from './mediamtx-player.js?v=20261022-stay';
 const id=new URLSearchParams(location.search).get('id'),stage=document.getElementById('player'),status=document.getElementById('status');
 async function check(){const response=await fetch('/api/addon/portal/watch?id='+encodeURIComponent(id),{cache:'no-store'});if(!response.ok)throw Error('This live is unavailable.');const data=await response.json();if(data.credentials)data.credentials.hlsUrl=apiOrigin+'/api/addon/portal/public-hls/'+id+'/index.m3u8';return data;}

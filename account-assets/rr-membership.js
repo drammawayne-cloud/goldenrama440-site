@@ -1,4 +1,4 @@
-import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261022-stay';
+import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261130-native';
 import {membershipCards,tiers} from './membership-cards.js?v=20261022-stay';
 import {addToCart,purchaseNow} from './rr-cart-state.js?v=20261022-stay';
 export async function membershipPage({main,el,api,button,field,check,submit,login,getToken,title,say}){

@@ -1,6 +1,6 @@
 import {renderPayouts} from './site-payouts.js?v=20261010-payouts1';
-import {siteFetch as fetch,currentSite as site,artistName,clearSession,authError} from './site-context.js?v=20261022-stay';
-import {openSignIn} from './shared-login.js?v=20261126-account2';
+import {siteFetch as fetch,currentSite as site,artistName,clearSession,authError} from './site-context.js?v=20261130-native';
+import {openSignIn} from './shared-login.js?v=20261130-code';
 import {handleAuthCallback} from './auth-verification.js?v=20261126-account2';
 import {botCheck} from './bot-check.js?v=20261022-stay';
 import {el} from './rr-addon-render.js';

@@ -1,10 +1,10 @@
 import {goldenStore,musicReceipt} from './guest-music.js?v=20261022-stay';
-import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261022-stay';
+import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261130-native';
 import {teamCrateCheckout,teamCrateReceipt,guestCrateOwnerPage} from './team-crate-checkout.js?v=20261022-stay';
 import {requestJSON} from './request-json.js?v=20261022-stay';
 import {offeringsAdmin,offeringsPage} from './rr-offerings.js?v=20261022-stay';
 import {handleAuthCallback} from './auth-verification.js?v=20261126-account2';
-import {openSignIn} from './shared-login.js?v=20261126-account2';
+import {openSignIn} from './shared-login.js?v=20261130-code';
 import {epkGuidelines,epkChecklist,requireEpkReview} from './rr-epk-guidelines.js?v=20261022-stay';
 import {pressKitAdmin,pressArtists} from './rr-presskit.js?v=20261022-stay';
 import {connectPage,connectorAdmin,accountAdmin,siteEditAdmin} from './rr-connect.js?v=20261022-stay';

@@ -1,4 +1,4 @@
-import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261022-stay';
+import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261130-native';
 import {monitorCameraFrames,cameraFrameHealthy,verifyConcurrentCameras} from './live-camera-health.js?v=20261022-stay';
 export function liveLayout(count,width=640,height=360,orientation='side'){
  if(count<=1)return [{x:0,y:0,w:width,h:height}];

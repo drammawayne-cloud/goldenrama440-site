@@ -1,4 +1,4 @@
-import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261022-stay';
+import {siteFetch as fetch,currentSite,apiOrigin,localLink,startGoogle,clearSession,saveSession} from './site-context.js?v=20261130-native';
 import {rosterAccessEditor} from './rr-roster-access.js?v=20261022-stay';
 export async function teamAdmin(ctx){
  const {area,el,api,button,field,submit,modal,upload,say}=ctx;

@@ -1,7 +1,7 @@
 import {openGoldenSignIn} from './golden-sign-in.js?v=20261128';
 import {songNotes} from './song-notes.js?v=20261128-reactions';
 import {attachVideo} from './video-quality.js?v=20261128-cors';
-import {siteFetch,clearSession} from './site-context.js?v=20261022-stay';
+import {siteFetch,clearSession} from './site-context.js?v=20261130-native';
 
 const root=document.querySelector('[data-golden-posts]'),mode=root?.dataset.goldenPosts;
 const status=document.getElementById('post-status');
