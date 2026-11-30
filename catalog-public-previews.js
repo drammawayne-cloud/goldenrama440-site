@@ -65,6 +65,7 @@
       enhance();
     } catch { /* Keep original catalog available when the store API is offline. */ }
   }
+  window.addEventListener('golden-catalog-refresh',event=>{if(!Array.isArray(event.detail?.products))return;products.clear();for(const item of event.detail.products)if(item.site===SITE&&item.published===true)products.set(normalized(item.title),item);});
   enhance();
   load();
 })();

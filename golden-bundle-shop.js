@@ -131,3 +131,5 @@ Promise.allSettled([api('catalog?site='+SITE),api('merch-catalog'),fetch('/golde
  decorate();
 });
 decorate();
+
+window.addEventListener('golden-catalog-refresh',event=>{if(!Array.isArray(event.detail?.products))return;music.clear();for(const p of event.detail.products)if(p.site===SITE&&p.published===true&&p.product_type==='music'&&/^[0-9a-f-]{36}$/i.test(p.id||''))music.set(key(p.title),p);});

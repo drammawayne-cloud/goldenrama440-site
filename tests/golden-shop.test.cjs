@@ -7,7 +7,7 @@ class Element{
 }
 test('inventory loads before cart decoration and member songs lead to authorized playback',async()=>{
  const member=new Element('article'),paid=new Element('article');member.title='Integrity';paid.title='Yellow Diamond';const main=new Element('main');main.cards=[member,paid];
- let finishProducts;const context={document:{querySelector:()=>main,createElement:t=>new Element(t),body:new Element('body')},MutationObserver:class{observe(){}},queueMicrotask,Intl,Map,Set,Promise,setTimeout,clearTimeout,fetch:async()=>({ok:true,json:async()=>({titles:['Integrity']})}),siteFetch:async path=>({ok:true,json:()=>path.includes('merch-catalog')?Promise.resolve([]):new Promise(resolve=>{finishProducts=resolve;})})};
+ let finishProducts;const context={window:{addEventListener(){}},document:{querySelector:()=>main,createElement:t=>new Element(t),body:new Element('body')},MutationObserver:class{observe(){}},queueMicrotask,Intl,Map,Set,Promise,setTimeout,clearTimeout,fetch:async()=>({ok:true,json:async()=>({titles:['Integrity']})}),siteFetch:async path=>({ok:true,json:()=>path.includes('merch-catalog')?Promise.resolve([]):new Promise(resolve=>{finishProducts=resolve;})})};
  vm.createContext(context);vm.runInContext(fs.readFileSync('golden-bundle-shop.js','utf8').replace(/^import .*;\n/gm,''),context);
  assert.equal(paid.children.length,0,'must not permanently mark products unavailable before fetching');
  await new Promise(setImmediate);finishProducts([{id:'12345678-1234-1234-1234-123456789abc',site:'goldenrama440',published:true,product_type:'music',title:'Yellow Diamond',price_cents:144}]);await new Promise(setImmediate);
