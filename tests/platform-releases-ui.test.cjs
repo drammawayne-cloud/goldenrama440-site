@@ -14,3 +14,8 @@ test('platform feed renders linked artwork, separate provider rows and preserves
  const spotifyLink=grid.children[1].children[1].children[0].children[0];assert(spotifyLink.children.some(x=>x.alt==='Spotify'));
  fail=true;timers[0]();await new Promise(setImmediate);assert.equal(grid.children.length,2);
 });
+test('the homepage platform feed survives the published page content replacement',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ assert(html.indexOf('id="platform-releases"') < html.indexOf('id="content"'));
+ assert.equal((html.match(/id="platform-releases"/g)||[]).length,1);
+});
