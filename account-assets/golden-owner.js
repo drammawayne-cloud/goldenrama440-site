@@ -10,7 +10,7 @@ const link=(label,href)=>el('a',{class:'gp-link',href},label);
 const number=n=>Number(n||0).toLocaleString();
 const date=v=>v?new Date(v).toLocaleDateString():'—';
 let days=30,page=0,search='',generation=0;
-async function api(path,data){const owner=accountIdentity(token());const target=(path.startsWith('golden-library/')||path.startsWith('golden-account/'))?path:'golden-owner/'+path;const r=await siteFetch('/api/addon/'+target,{method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,headers:{Authorization:'Bearer '+token(),...(data?{'Content-Type':'application/json','X-Rich-Row-Request':'1'}:{})},signal:AbortSignal.timeout(30000)});const result=await r.json();if(owner!==accountIdentity(token()))throw Error('Your account changed. Refresh the dashboard.');if(!r.ok)throw Object.assign(Error(result.error||'The dashboard could not load.'),{status:r.status});return result;}
+async function api(path,data){const owner=accountIdentity(token());const target=(path.startsWith('golden-library/')||path.startsWith('golden-account/')||path.startsWith('golden-booking/'))?path:'golden-owner/'+path;const r=await siteFetch('/api/addon/'+target,{method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,headers:{Authorization:'Bearer '+token(),...(data?{'Content-Type':'application/json','X-Rich-Row-Request':'1'}:{})},signal:AbortSignal.timeout(30000)});const result=await r.json();if(owner!==accountIdentity(token()))throw Error('Your account changed. Refresh the dashboard.');if(!r.ok)throw Object.assign(Error(result.error||'The dashboard could not load.'),{status:r.status});return result;}
 async function login(){return openGoldenSignIn({role:'artist',onSuccess:()=>load()});}
 function table(headers,rows){return el('div',{class:'go-table-wrap'},el('table',{class:'go-table'},el('thead',{},el('tr',{},headers.map(h=>el('th',{scope:'col'},h)))),el('tbody',{},rows.length?rows.map(row=>el('tr',{},row.map(c=>el('td',{},c)))):el('tr',{},el('td',{colSpan:headers.length},'No activity recorded for this period.')))));}
 const stats=items=>el('div',{class:'go-stats'},items.map(([label,value,note])=>el('article',{class:'go-stat'},el('span',{},label),el('strong',{},number(value)),note?el('span',{},note):null)));
@@ -26,6 +26,7 @@ async function load(){const request=++generation;say('');try{if(!token()){root.r
  const input=el('input',{type:'search',value:search,maxLength:100,placeholder:'Name or email','aria-label':'Search subscribers'});const form=el('form',{class:'go-controls',onsubmit:e=>{e.preventDefault();search=input.value.trim();page=0;void load();}},el('label',{class:'gp-field'},'Find a subscriber',input),el('button',{type:'submit'},'Search'));
  const memberRows=m.items.map(x=>[el('span',{},x.name||'Member',el('small',{},x.email||'No email')),x.plan?'Tier '+x.plan.toUpperCase():'No active plan',el('div',{},x.subscriptions.length?x.subscriptions.map(s=>el('div',{class:'go-subscription'},(s.provider==='apple'?'Apple':'Website')+' · Tier '+String(s.plan).toUpperCase()+' · '+s.status,el('small',{},'Access through '+date(s.expires_at)))):'No subscription recorded'),date(x.joined_at)]);
  const nav=el('div',{class:'gp-actions'},el('span',{},number(m.matching)+' matching accounts · Page '+(page+1)));if(page>0)nav.append(button('Previous',()=>{page--;return load();}));if((page+1)*50<m.matching)nav.append(button('Next',()=>{page++;return load();}));root.append(section('Subscriber list',form,table(['Member','Current access','Subscriptions','Joined'],memberRows),nav));
+ root.append(bookingInbox());
  root.append(memberSelection(catalog.items));
  root.append(section('Account deletion requests',el('p',{class:'go-note'},'Complete requests within 7 days. Remove the Golden Rama account and associated personal data, handle website subscription cancellation, retain only legally required billing records, and send completion confirmation. Other Rich Row accounts need separate scoping.'),table(['Account','Requested','Due','Status'],deletions.items.map(d=>[d.email,date(d.requested_at),date(d.due_at),d.status]))));
  }catch(e){if(request!==generation)return;root.replaceChildren(el('h1',{},'Owner dashboard'),el('p',{role:'alert'},e.message),button(e.status===401?'Sign in again':'Try again',e.status===401?login:load),link('My account','/account.html'));}}
@@ -44,3 +45,26 @@ function memberSelection(items){
  return section('Member music access',el('p',{class:'go-note'},'Tier A includes all 26 member recordings. Select the songs Tier B may stream. Tier C includes previews. Membership does not include downloads; the 24 purchased releases stay separate.'),el('div',{class:'go-selection-grid'},...controls));
 }
 void load();
+
+function bookingInbox(){
+ let inboxPage=0;
+ const items=el('div'),status=el('p',{role:'status',class:'go-note'});
+ const panel=section('Booking inquiries',el('p',{class:'go-note'},'Private inquiries from the public booking form. A saved inquiry is not a confirmed booking or proof of WhatsApp delivery.'),link('Open booking form','/booking/'),button('Load booking inquiries',()=>{inboxPage=0;return refresh();}),status,items);
+ async function refresh(){
+  const identity=accountIdentity(token());status.textContent='Loading inquiries…';
+  try{
+   const result=await api('golden-booking/inquiries?page='+inboxPage);
+   if(identity!==accountIdentity(token()))return;
+   items.replaceChildren();status.textContent=result.items.length?'Page '+(inboxPage+1):'No booking inquiries yet.';
+   for(const row of result.items){
+    const pick=el('select',{'aria-label':'Status for '+row.name},['new','contacted','closed'].map(value=>el('option',{value,selected:row.status===value},value[0].toUpperCase()+value.slice(1))));
+    const card=el('article',{class:'go-section'},el('h3',{},row.type+' · '+row.name),el('p',{},date(row.created_at)+' · '+row.status),el('p',{},el('a',{href:'mailto:'+row.email},row.email),row.phone?' · '+row.phone:''),el('p',{},[row.event_date?'Proposed date: '+row.event_date:'',row.location,row.venue].filter(Boolean).join(' · ')),el('p',{style:'white-space:pre-wrap;overflow-wrap:anywhere'},row.message),el('small',{},'Reference: '+row.id),el('div',{class:'go-controls'},pick,button('Save status',async()=>{await api('golden-booking/status',{id:row.id,status:pick.value});await refresh();})));
+    items.append(card);
+   }
+   const pagination=el('div',{class:'gp-actions'});
+   if(inboxPage>0)pagination.append(button('Previous inquiries',()=>{inboxPage--;return refresh();}));
+   if(result.hasMore)pagination.append(button('Next inquiries',()=>{inboxPage++;return refresh();}));items.append(pagination);
+  }catch(e){status.textContent=e.message;}
+ }
+ return panel;
+}
