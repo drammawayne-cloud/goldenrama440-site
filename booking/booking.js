@@ -28,6 +28,8 @@
    document.getElementById('booking-reference').textContent=result.reference;
    whatsappUrl=prepareWhatsApp(fields,result.reference);
    form.hidden=true;success.hidden=false;success.focus();
+   // Keep the confirmation visible when returning from WhatsApp on iOS.
+   success.scrollIntoView({block:'start',behavior:'instant'});
    // An open chat is not delivery confirmation; the visitor still presses Send.
    openWhatsApp();
   }catch(e){error.textContent=e.name==='TimeoutError'?'The request took too long. Try again; we will not save a duplicate inquiry.':e instanceof TypeError?'Unable to connect. Check your connection and try again, or contact the team on WhatsApp.':e.message;error.hidden=false;}

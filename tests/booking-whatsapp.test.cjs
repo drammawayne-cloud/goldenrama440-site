@@ -3,14 +3,14 @@ const source=fs.readFileSync(path.join(__dirname,'../booking/booking.js'),'utf8'
 function setup({fetchImpl,valid=true,blockNavigation=false}={}){
  const events=[],requests=[],urls=[],nodes={};let serial=0;
  const fields={name:'Booking QA',email:'qa@example.test',type:'Golden Rama performance',phone:'',eventDate:'',location:'Kingston & Toronto',venue:'',message:'TEST ONLY — music, family & community. No real booking.',website:'',consent:'on',internalRecipient:'MUST_NOT_BE_SHARED'};
- for(const key of ['booking-form','booking-error','booking-success','booking-reference','booking-whatsapp','submit'])nodes[key]={hidden:key==='booking-success',textContent:'',disabled:false,listeners:{},addEventListener(k,fn){this.listeners[k]=fn;},focus(){}};
+ for(const key of ['booking-form','booking-error','booking-success','booking-reference','booking-whatsapp','submit'])nodes[key]={hidden:key==='booking-success',textContent:'',disabled:false,listeners:{},addEventListener(k,fn){this.listeners[k]=fn;},focus(){},scrollIntoView(options){assert.equal(this.hidden,false);assert.equal(options.block,'start');events.push('show-confirmation');}};
  const form=nodes['booking-form'];form.elements={consent:{checked:true}};form.reportValidity=()=>valid;form.querySelector=()=>nodes.submit;
  const context={document:{getElementById:k=>nodes[k]},crypto:{randomUUID:()=>`00000000-0000-4000-8000-${String(++serial).padStart(12,'0')}`},FormData:class{*[Symbol.iterator](){yield* Object.entries(fields);}},AbortSignal:{timeout:()=>undefined},window:{location:{assign:url=>{if(blockNavigation)throw Error('Navigation blocked');events.push('navigate');urls.push(url);}}},fetch:async(url,options)=>{const body=JSON.parse(options.body);requests.push({url,options,body});events.push('save');return fetchImpl?fetchImpl(body):{ok:true,json:async()=>({saved:true,reference:body.id,emailStatus:'sent'})};},Error,TypeError,encodeURIComponent};
  vm.runInNewContext(source,context);
  return {fields,nodes,requests,urls,events,submit:()=>form.listeners.submit({preventDefault(){}}),continue:()=>nodes['booking-whatsapp'].listeners.click()};
 }
 test('guest save completes before WhatsApp opens, using only the public destination and inquiry fields',async()=>{
- const f=setup();await f.submit();assert.deepEqual(f.events,['save','navigate']);assert.equal(f.requests[0].options.credentials,'omit');assert.equal(f.nodes['booking-form'].hidden,true);assert.equal(f.nodes['booking-success'].hidden,false);
+ const f=setup();await f.submit();assert.deepEqual(f.events,['save','show-confirmation','navigate']);assert.equal(f.requests[0].options.credentials,'omit');assert.equal(f.nodes['booking-form'].hidden,true);assert.equal(f.nodes['booking-success'].hidden,false);
  const url=new URL(f.urls[0]);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/17723320034');const message=url.searchParams.get('text');assert.match(message,/Kingston & Toronto/);assert.match(message,/TEST ONLY/);assert.match(message,new RegExp(f.requests[0].body.id));assert.doesNotMatch(message,/MUST_NOT_BE_SHARED|consent|website/);
  f.continue();assert.equal(f.urls.length,2);assert.equal(f.requests.length,1);
 });
