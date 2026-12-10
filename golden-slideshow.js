@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- const images=['golden-rama-11.jpg','golden-rama-15.jpg','golden-rama-30.jpg','golden-rama-40.jpg'].map(n=>'assets/portraits/whatsapp-2026-10-17/'+n);
+ const images=['golden-rama-15.jpg','golden-rama-11.jpg','golden-rama-30.jpg','golden-rama-40.jpg'].map(n=>'assets/portraits/whatsapp-2026-10-17/'+n);
  const hero=document.querySelector('.campaign-hero');if(!hero)return;
  const original=hero.querySelector('.hero-image');if(!original)return;
  const slides=document.createElement('div');slides.className='golden-hero-slides';slides.setAttribute('aria-label','Golden Rama photo slideshow');
