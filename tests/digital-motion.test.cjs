@@ -14,7 +14,7 @@ function setup({ saved = null, reduced = false, storageBlocked = false } = {}) {
     addEventListener(name, callback) { this.events[name] = callback; },
     contains() { return false; }
   });
-  const button = element(), original = { replaceWith() {} }, hero = element();
+  const button = element(), hero = element(), original = { replaceWith(slides) {hero.slides=slides;} };
   hero.querySelector = () => original;
   const root = {dataset:{}};
   const document = {documentElement:root,hidden:false,querySelector:selector => selector === '.campaign-hero' ? hero : button,createElement:element};
@@ -57,4 +57,16 @@ test('reduced motion disables animation and slideshow, including a live preferen
 test('blocked browser storage does not prevent motion controls from working', () => {
   const s=setup({storageBlocked:true});s.button.events.click();assert.equal(s.activeTimers.size,0);
   s.button.events.click();assert.equal(s.activeTimers.size,1);
+});
+
+test('the solo limo photo opens first and the camera operator photo follows second',()=>{
+ const s=setup({saved:'1'}),images=s.hero.slides.children;
+ assert.ok(images[0].src.endsWith('golden-rama-35.jpg'));
+ assert.ok(images[1].src.endsWith('golden-rama-11.jpg'));
+ assert.equal(images[0].attrs['aria-hidden'],'false');
+ s.hero.children[0].children.at(-1).onclick();
+ assert.equal(images[1].attrs['aria-hidden'],'false');
+ const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
+ assert.match(html,/<link rel="preload" as="image" href="[^"]*golden-rama-35\.jpg">/);
+ assert.match(html,/<img class="hero-image golden-hero-limo" src="[^"]*golden-rama-35\.jpg"/);
 });
