@@ -1,0 +1,5 @@
+Official, unmodified Apple iTunes Store badge.
+Source: https://marketing.services.apple/itunes-identity-guidelines
+Asset: https://marketing.services.apple/api/storage/images/64e3de01fe821600071349d4/en-us-large@1x.png
+Retrieved: 2026-12-10
+Used only alongside the promoted release, with a direct iTunes Store link.
