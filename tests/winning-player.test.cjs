@@ -4,7 +4,7 @@ function policy() {
   for (const file of ['account-assets/release-catalog.js', 'account-assets/winning-player-access.js', 'account-assets/winning-player-model.js']) {
     vm.runInContext(fs.readFileSync(file, 'utf8').replace(/^import .*\n/gm, '').replace(/export /g, ''), ctx);
   }
-  return vm.runInContext('({publicCatalogAsset,recordingAccess,playbackSource,playbackLimit,createPlaybackGuard,trackKey,playerSource,sourceLink,filterRecordings,savePlayerHandoff,readPlayerHandoff,nextRecording,catalogGroups})',ctx);
+  return vm.runInContext('({publicCatalogAsset,recordingAccess,playbackSource,playbackLimit,createPlaybackGuard,trackKey,playerSource,sourceLink,recordingShareURL,filterRecordings,savePlayerHandoff,readPlayerHandoff,nextRecording,catalogGroups})',ctx);
 }
 const song = {title:'Integrity', memberOnly:true, preview:'/previews/integrity.mp3'};
 test('guests and denied membership tiers receive only the published preview', () => {
@@ -189,4 +189,12 @@ test('refreshed membership downgrade stops a full recording already playing',asy
   f.dispatchDocument('visibilitychange');
   f.requests.splice(0).forEach(r=>r.resolve({items:[]}));await flush();
   assert.equal(f.audio.src,'');assert.equal(f.audio.paused,true);
+});
+
+test('recording sharing keeps the published song preview and refuses external post URLs',()=>{
+  const p=policy();
+  assert.equal(p.recordingShareURL({postUrl:'/songs/integrity/'},'integrity'),'https://goldenrama440.com/songs/integrity/');
+  for(const postUrl of ['https://elsewhere.test/song','//evil.example/songs/song/','javascript:alert(1)','/account.html','/songs/integrity/?redirect=outside']){
+    const u=new URL(p.recordingShareURL({postUrl},'track-key'));assert.equal(u.origin,'https://goldenrama440.com');assert.equal(u.pathname,'/player/');assert.equal(u.searchParams.get('track'),'track-key');
+  }
 });

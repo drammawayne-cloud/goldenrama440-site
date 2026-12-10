@@ -4,8 +4,9 @@ import {openGoldenSignIn} from './account-assets/golden-sign-in.js?v=20261128';
 import {accountIdentity} from './account-assets/account-view.js?v=20261125-library1';
 import {siteFetch} from './account-assets/site-context.js?v=20261130-native';
 import {recordingAccess, playbackSource, playbackLimit, createPlaybackGuard, trackKey} from './account-assets/winning-player-access.js?v=20261210';
-import {playerSource, sourceLink, filterRecordings, savePlayerHandoff, readPlayerHandoff, nextRecording} from './account-assets/winning-player-model.js?v=20261210-full';
+import {playerSource, sourceLink, recordingShareURL, filterRecordings, savePlayerHandoff, readPlayerHandoff, nextRecording} from './account-assets/winning-player-model.js?v=20261210-share';
 import {createFullPlayerView} from './player/full-player-view.js?v=20261210-full';
+import {sharePost} from './account-assets/golden-reactions.js?v=20261128-share2';
 
 const root = document.getElementById('winning-player');
 if (root) {
@@ -90,13 +91,10 @@ if (root) {
   }
   async function shareSelected() {
     if (!selected) return;
-    const url=new URL('/player/',playerSource.website);url.searchParams.set('track',trackKey(selected));
-    const data={title:selected.title+' — '+(selected.artist||playerSource.artist),text:(selected.description?.[0]||'Listen on The Winning Player.').split(/(?<=[.!?])\s/)[0],url:url.href};
-    try {
-      if(navigator.share) await navigator.share(data);
-      else { await navigator.clipboard.writeText(data.url);status.textContent='Recording link copied.'; }
-    } catch(error) { if(error.name!=='AbortError'){status.replaceChildren(el('span','','Share this recording: '),link(selected.title,url.href));} }
+    const data={title:selected.title+' — '+(selected.artist||playerSource.artist),text:(selected.description?.[0]||'Listen on The Winning Player.').split(/(?<=[.!?])\s/)[0],url:recordingShareURL(selected,trackKey(selected))};
+    await sharePost(data,status);
   }
+  function readyMessage(track) { return !access(track).preview?'Ready to play.':token()?'Preview the music. Explore the artist’s recording or membership options.':'Preview the music. Sign in for your full recordings.'; }
 
   function access(track) { return recordingAccess(track, owner === identity() ? library : {}); }
   function visibleTracks() {
@@ -149,7 +147,7 @@ if (root) {
   }
   function choose(track, start) {
     if (selected && trackKey(selected) === trackKey(track)) { if (start) void toggle(); return; }
-    clearMedia(); selected = track; renderSelected(); renderList(); updateControls();status.textContent = access(track).preview ? 'Preview the music. Sign in for your full recordings.' : 'Ready to play.';
+    clearMedia(); selected = track; renderSelected(); renderList(); updateControls();status.textContent = readyMessage(track);
     if (start) void startPlayback();
   }
   function step(direction, ended=false) {
@@ -243,6 +241,7 @@ if (root) {
       if (request !== libraryEpoch || forOwner !== identity()) return;
       library = {members: members.items || [], purchases: purchases.items || []}; owner = forOwner; accessAt = Date.now();
       if (activeKey && !preview && selected && access(selected).preview) { clearMedia();status.textContent='Your access changed. The available preview is ready.'; }
+      else if (!activeKey && !loading && selected) status.textContent=readyMessage(selected);
       renderSelected(); renderList();
     } catch (error) { if (request === libraryEpoch && forOwner === identity()) status.textContent = error.message + ' You can still use available previews.'; }
   }

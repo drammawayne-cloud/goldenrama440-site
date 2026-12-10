@@ -12,6 +12,13 @@ export function sourceLink(page, title = '') {
   if (page === 'catalog' && title) url.searchParams.set('q', title);
   return url.href;
 }
+export function recordingShareURL(track, id) {
+  try {
+    const post=new URL(track.postUrl,playerSource.website);
+    if(post.origin===playerSource.website && /^\/songs\/[a-z0-9-]+\/$/.test(post.pathname) && !post.search && !post.hash) return post.href;
+  } catch { /* Newly published recordings may not have an individual post yet. */ }
+  const url=new URL('/player/',playerSource.website);url.searchParams.set('track',id);return url.href;
+}
 export function catalogGroups(tracks, field) {
   if (!['artist', 'collection'].includes(field)) return [];
   const groups = new Map();
