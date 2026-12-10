@@ -1,6 +1,6 @@
 (()=>{'use strict';
 let dismissIntro=()=>{};
-const intro=(explicitSound=false)=>{
+const intro=()=>{
  const overlay=document.getElementById('gr-intro'),logo=overlay?.querySelector('.gr-intro-logo');
  if(!overlay||!logo)return;
  let finished=false,frame=0,blastTimer=0,exploded=false;
@@ -9,7 +9,7 @@ const intro=(explicitSound=false)=>{
  const finish=()=>{if(finished)return;finished=true;cancelAnimationFrame(frame);clearTimeout(blastTimer);document.removeEventListener('keydown',onKey);overlay.classList.add('gr-exit');document.documentElement.classList.add('gr-intro-done');setTimeout(()=>overlay.remove(),750)};
  dismissIntro=()=>{sound?.stop();finish();overlay.remove()};
  document.addEventListener('keydown',onKey);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){sound?.start(overlay,undefined,{allowSound:explicitSound});setTimeout(finish,explicitSound?3000:1000);return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){sound?.start(overlay,undefined,{allowSound:false});setTimeout(finish,1000);return}
  const explode=()=>{
   if(finished||exploded)return;exploded=true;
   const canvas=document.createElement('canvas');canvas.className='gr-explosion';canvas.setAttribute('aria-hidden','true');overlay.append(canvas);
@@ -53,14 +53,13 @@ const start=()=>{
  targets.forEach(el=>{el.classList.add('motion-reveal');observer.observe(el)});
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-const replay=explicitSound=>{
+const replay=()=>{
  if(!document.body.classList.contains('artist-home'))return;
  dismissIntro();
  const overlay=document.createElement('div');overlay.id='gr-intro';overlay.className='gr-intro';overlay.setAttribute('aria-label','Golden Rama 440 introduction');
  const img=document.createElement('img');img.src='brand-logo.png?v=20260929';img.className='gr-intro-logo';img.alt='Golden Rama 440';overlay.append(img);document.body.prepend(overlay);
- document.documentElement.classList.remove('gr-intro-done');intro(explicitSound);
+ document.documentElement.classList.remove('gr-intro-done');intro();
 };
-window.addEventListener('golden:replayintro',()=>replay(true));
 // Browser back/forward cache can restore an already dismissed intro.
-window.addEventListener('pageshow',e=>{if(e.persisted)replay(false)});
+window.addEventListener('pageshow',e=>{if(e.persisted)replay()});
 })();
