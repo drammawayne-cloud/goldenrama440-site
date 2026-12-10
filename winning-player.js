@@ -26,7 +26,13 @@ if (root) {
   const clock = seconds => `${Math.floor((seconds || 0) / 60)}:${String(Math.floor((seconds || 0) % 60)).padStart(2, '0')}`;
   const header = el('div', 'winning-heading');
   const heading = el('div');
-  heading.append(el('p', 'winning-eyebrow', 'GOLDEN RAMA / ON DEMAND'), el('h2', '', 'The Winning Player'), el('p', 'winning-intro', 'Your choice. Your sound. Your Golden Rama.'));
+  const branding = el('div', 'winning-brand'), brandName = el('div');
+  const symbol = el('img', 'winning-symbol');
+  symbol.src = '/assets/brands/winning-player/symbol-gold-on-black-v1.png';
+  symbol.alt = ''; symbol.width = 88; symbol.height = 88;
+  brandName.append(el('p', 'winning-eyebrow', 'GOLDEN RAMA / ON DEMAND'), el('h2', '', 'The Winning Player'));
+  branding.append(symbol, brandName);
+  heading.append(branding, el('p', 'winning-intro', 'Your choice. Your sound. Your Golden Rama.'));
   header.append(heading, link('Your music library ↗', '/library/'));
   const layout = el('div', 'winning-layout'), card = el('article', 'winning-now');
   const art = el('img', 'winning-art'); art.src = '/brand-icon-512.png'; art.alt = 'Golden Rama artwork'; art.width = 320; art.height = 320;
