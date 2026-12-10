@@ -10,6 +10,8 @@
  const show=n=>{active=(n+images.length)%images.length;elements.forEach((img,i)=>{img.style.opacity=i===active?'1':'0';img.setAttribute('aria-hidden',String(i!==active))});dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===active)))};
  const arrow=(label,delta)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-label',delta<0?'Previous photo':'Next photo');b.onclick=()=>{show(active+delta);restart()};return b};
  controls.append(arrow('‹',-1));for(let i=0;i<images.length;i++){const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.setAttribute('aria-label','Show photo '+(i+1));b.onclick=()=>{show(i);restart()};dots.push(b);controls.append(b)}controls.append(arrow('›',1));hero.append(controls);show(0);
- let timer;const restart=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{if(!document.hidden)show(active+1)},5500)};restart();
+ let timer;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const restart=()=>{clearInterval(timer);if(!reduced.matches&&document.documentElement.dataset.goldenMotion!=='paused')timer=setInterval(()=>{if(!document.hidden)show(active+1)},5500)};restart();
+ window.addEventListener('golden:motionchange',restart);reduced.addEventListener('change',restart);
  hero.addEventListener('mouseenter',()=>clearInterval(timer));hero.addEventListener('mouseleave',restart);hero.addEventListener('focusin',()=>clearInterval(timer));hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget))restart()});
 })();

@@ -1,0 +1,232 @@
+/* Golden Rama's public music experience. Commerce and account behavior stay shared. */
+html body[data-site="goldenrama440"].golden-digital {
+  --paper:#090b0e; --panel:#13161b; --surface:#13161b; --soft:#1b1f26;
+  --ink:#f6f7f8; --text:#f6f7f8; --copy:#c8cbd2; --muted:#a8aeb8;
+  --line:#32363d; --border:#32363d; --gold:#f1c76b; --accent:#f1c76b;
+  --member-accent:#f1c76b; --digital-glow:#f1c76b14;
+  background:var(--paper); color:var(--ink);
+  font-family:Inter,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased;
+}
+html[data-theme="light"] body[data-site="goldenrama440"].golden-digital {
+  --paper:#f2f3f5; --panel:#fff; --surface:#fff; --soft:#e6e8ed;
+  --ink:#13171d; --text:#13171d; --copy:#3e4652; --muted:#55606e;
+  --line:#c7ccd3; --border:#c7ccd3; --gold:#79540b; --accent:#79540b;
+  --member-accent:#79540b; --digital-glow:#b58a3210;
+}
+body.golden-digital :is(h1,h2,h3,h4,footer strong,.album-item figcaption) {
+  font-family:Inter,"Helvetica Neue",Arial,sans-serif; font-style:normal;
+  letter-spacing:-.045em; font-weight:750;
+}
+body.golden-digital h2 {font-size:clamp(32px,4.4vw,60px);line-height:1.08}
+body.golden-digital h2 em {font-style:normal;color:var(--gold)}
+body.golden-digital .branding-watermark {opacity:.012}
+body.golden-digital :is(button,a,input,select,textarea):focus-visible {
+  outline:3px solid var(--gold); outline-offset:4px;
+}
+body[data-site="goldenrama440"].golden-digital>header {
+  min-height:94px; padding:12px max(4vw,20px); gap:16px;
+  background:var(--paper); border-bottom:1px solid var(--line);
+}
+body.golden-digital header .brand-logo-slot {width:138px;height:64px}
+body.golden-digital header nav.compact-nav {gap:clamp(14px,2vw,28px)}
+body.golden-digital header nav>a {min-height:44px;display:inline-flex;align-items:center;font-size:12px}
+body.golden-digital :is(header .nav-toggle,.site-cart) {border-radius:10px;background:var(--panel);border-color:var(--line)}
+body.golden-digital header .nav-panel {border-radius:14px;box-shadow:0 24px 60px #0005;padding:12px}
+body.golden-digital header .nav-panel a {font-size:14px}
+body.artist-home.golden-digital main {max-width:1600px;padding:0 4%}
+body.artist-home.golden-digital .campaign-hero {
+  display:block; height:clamp(570px,45vw,680px); margin-top:24px;
+  overflow:hidden; border:1px solid #353943; border-radius:24px; background:#080b10;
+}
+body.artist-home.golden-digital .campaign-hero::after {
+  z-index:1; pointer-events:none;
+  background:linear-gradient(90deg,transparent 25%,#080b1000 36%,#080b10cc 55%,#080b10 72%);
+}
+body.artist-home.golden-digital .golden-hero-slides {width:72%;right:auto}
+body.artist-home.golden-digital .campaign-hero .golden-hero-slide {
+  object-position:38% 35%; filter:none;
+}
+body.artist-home.golden-digital .campaign-hero .hero-copy {
+  width:49%; min-height:100%; height:100%; margin-left:auto; padding:44px 40px 82px 20px;
+  background:none; justify-content:center; isolation:isolate;
+}
+body.artist-home.golden-digital .hero-copy::before {
+  content:"";position:absolute;inset:14% -10% 14% 5%;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(#e9c6740b 1px,transparent 1px),linear-gradient(90deg,#e9c6740b 1px,transparent 1px);
+  background-size:32px 32px; mask-image:linear-gradient(90deg,transparent,#000 40%);
+}
+body.artist-home.golden-digital .campaign-hero .eyebrow {
+  font:700 10px/1.6 Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing:.18em;
+  color:#e3c989; margin:0 0 22px;
+}
+body.artist-home.golden-digital .campaign-hero #hero-title {
+  position:relative; font-family:Inter,"Helvetica Neue",Arial,sans-serif;
+  font-size:clamp(64px,7.8vw,116px); font-weight:850; letter-spacing:-.07em; line-height:.91;
+  margin:0; padding-right:4px; color:#f6f7f8;
+}
+body.artist-home.golden-digital .campaign-hero #hero-title :is(span,em) {
+  margin:0;line-height:.94;letter-spacing:inherit;font-size:1em;font-weight:850;
+}
+body.artist-home.golden-digital .campaign-hero #hero-title em {
+  font-style:normal;color:#f1c76b;
+}
+body.artist-home.golden-digital .campaign-hero #hero-title small {
+  position:absolute;bottom:9px;right:-49px;font:700 12px/1.2 ui-monospace,SFMono-Regular,monospace;
+  color:#f1c76b;letter-spacing:.12em;border:1px solid #8c7545;border-radius:6px;padding:7px 8px;
+}
+body.artist-home.golden-digital .hero-alias {
+  margin:24px 0 0;font:700 12px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.3em;text-transform:uppercase;color:#c0c6ce;
+}
+body.artist-home.golden-digital .campaign-hero .hero-copy #intro {
+  margin:12px 0 0;max-width:350px;font:400 17px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;color:#e0e3e8;
+}
+body.artist-home.golden-digital .hero-aujur {
+  margin:10px 0 25px;font:500 12px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;color:#b8bec8;letter-spacing:.06em;
+}
+body.artist-home.golden-digital .hero-actions {gap:14px 20px}
+body.artist-home.golden-digital .hero-actions .pill {
+  display:inline-flex;align-items:center;gap:20px;min-height:50px;padding:14px 22px;
+  background:#f1c76b;border:1px solid #f1c76b;color:#101319;border-radius:10px;font:750 13px/1.4 Inter,"Helvetica Neue",Arial,sans-serif;
+  box-shadow:0 6px 24px #f1c76b12;text-decoration:none;
+}
+body.artist-home.golden-digital .hero-link {min-height:44px;display:inline-flex;align-items:center;color:#eceff3;font-size:12px}
+body.artist-home.golden-digital .hero-scroll {display:none}
+body.artist-home.golden-digital .golden-slide-controls {
+  left:26px;bottom:24px;transform:none;gap:7px;
+}
+body.artist-home.golden-digital .golden-slide-controls button {
+  min-width:44px;height:44px;border-radius:10px;border-color:#ffffff52;background:#080b10c9;font-size:12px;
+}
+body.artist-home.golden-digital .golden-slide-controls button[aria-current=true] {background:#f1c76b;color:#101319;border-color:#f1c76b}
+.digital-motion-control {
+  position:absolute;right:28px;bottom:24px;z-index:8;width:44px;height:44px;display:grid;place-items:center;
+  border:1px solid #6c5b36;border-radius:10px;background:#151a22;color:#f1c76b;cursor:pointer;
+}
+.digital-motion-control svg {width:20px;height:20px}
+.digital-motion-control[hidden] {display:none}
+.digital-wave {position:absolute;bottom:35px;right:90px;z-index:3;display:flex;gap:4px;height:22px;align-items:center;pointer-events:none}
+.digital-wave i {display:block;width:3px;height:var(--bar,14px);background:#dcb86d;opacity:.8;border-radius:3px;transform-origin:center;animation:digital-wave 1.7s ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+@keyframes digital-wave {0%,100%{transform:scaleY(.35);opacity:.45}50%{transform:scaleY(1);opacity:.95}}
+body.golden-digital .artist-ribbon {padding:24px 0;min-height:74px;gap:28px;font-size:11px;letter-spacing:.08em}
+body.golden-digital .artist-ribbon a {min-height:44px;display:inline-flex;align-items:center;color:var(--copy)}
+body.golden-digital .artist-ribbon>span {font-weight:750;color:var(--gold)}
+body.golden-digital :is(.golden-posts,.platform-releases) {max-width:none;padding:60px 0}
+body.golden-posts-page.golden-digital>main.golden-posts {max-width:1320px;padding:40px clamp(18px,4vw,56px)}
+body.golden-digital [data-golden-posts="post"] {max-width:900px}
+body.golden-digital .gp-heading {margin-bottom:28px;align-items:center}
+body.golden-digital .gp-eyebrow {font:700 10px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;color:var(--gold)}
+body.golden-digital .gp-heading h2 {font-weight:750;font-size:clamp(30px,4vw,50px);margin:12px 0 0}
+body.golden-digital .gp-grid {gap:20px}
+body.golden-digital .gp-card {border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:22px;color:var(--ink);box-shadow:0 12px 32px #0000000b}
+body.golden-digital .gp-card h3 {font-size:clamp(20px,2vw,26px);letter-spacing:-.035em;line-height:1.2;margin:12px 0}
+body.golden-digital .gp-card h3 a {text-decoration:none}
+body.golden-digital .gp-card>p:first-child {font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+body.golden-digital .gp-card :is(.golden-song-card-brief,.gp-copy) {color:var(--copy);font-size:14px;line-height:1.65}
+body.golden-digital .gp-media img {border-radius:10px}
+body.golden-digital :is(.gp-link,.golden-posts button) {border-color:var(--line);border-radius:10px;font-size:13px}
+body.golden-digital .artist-spotlight {padding:60px 0;border-block:1px solid var(--line)}
+body.golden-digital .spotlight-intro>span {font:700 10px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:.16em;color:var(--gold)}
+body.golden-digital .spotlight-card {background:var(--panel);border-color:var(--line);border-radius:14px;transition:transform .2s,border-color .2s}
+body.golden-digital .spotlight-card strong {font-family:inherit;font-size:25px;font-weight:700;letter-spacing:-.04em}
+body.golden-digital .spotlight-card span {color:var(--gold)}
+body.golden-digital .spotlight-card:hover {border-color:var(--gold);transform:translateY(-3px)}
+body.golden-digital .artist-spotlight p {color:var(--copy)}
+body.golden-digital .golden-streaming-entry {padding:32px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:18px;box-shadow:inset 4px 0 var(--gold)}
+body.golden-digital .golden-streaming-entry h2 {font:750 clamp(27px,3.4vw,42px)/1.15 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
+body.golden-digital .golden-streaming-entry p {font-size:15px;color:var(--copy)}
+body.golden-digital .platform-streaming-button {background:var(--gold);color:var(--paper);border-color:var(--gold);border-radius:10px;font-size:13px;font-weight:750}
+body.golden-digital .platform-release-grid {gap:18px}
+body.golden-digital .platform-release-card {background:var(--panel);border-color:var(--line);border-radius:16px;flex-basis:250px}
+body.golden-digital .platform-release-card>a {color:var(--ink)}
+body.golden-digital .platform-release-card :is(p,time) {color:var(--muted)}
+body.golden-digital .platform-release-card h3 {font-size:19px;letter-spacing:-.025em}
+body.golden-digital .platform-release-card>a:not(.platform-store-badge)>img:not(.spotify-brand) {width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+body.golden-digital .platform-release-link {color:var(--gold);font-size:13px}
+body.golden-digital .platform-provider-links a {border-color:var(--line);border-radius:10px;font-size:13px}
+body.golden-digital .golden-track-tile {background:var(--panel);border-color:var(--line);border-radius:16px;padding:14px;color:var(--ink)}
+body.golden-digital .golden-track-tile h4 {font-size:17px;letter-spacing:-.02em}
+body.golden-digital .golden-track-actions :is(a,button) {min-height:44px;border-radius:9px;font-family:inherit}
+body.golden-digital :is(.golden-video-card,.catalog-card) h3 {font:750 clamp(21px,2.2vw,28px)/1.2 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em}
+body.golden-digital .golden-video-card {border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel)}
+body.golden-digital .golden-video-card :is(.golden-song-card-brief,.golden-song-brief-label) {color:var(--copy);font-size:14px}
+body.golden-digital .album-open {border-radius:16px}
+body.golden-digital .gr-unified-player {background:#0c1016f5;border-top:1px solid #4a422e;box-shadow:0 -10px 40px #0004;backdrop-filter:blur(18px);min-height:82px;gap:14px;font-family:inherit}
+body.golden-digital .gr-play {background:#f1c76b;color:#101319;border-color:#f1c76b;width:48px;height:48px;box-shadow:0 0 22px #f1c76b10}
+body.golden-digital .gr-logo-motion {width:48px;height:48px;border-color:#6d5c36}
+body.golden-digital .gr-art-shell {width:52px;height:52px}
+body.golden-digital .gr-player-text strong {font-size:11px;letter-spacing:.1em}
+body.golden-digital .gr-player-track {font-size:13px;color:#e7ebf0}
+body.golden-digital .gr-radio {min-height:44px;border-radius:9px;border-color:#625539}
+body.golden-digital footer {padding-bottom:130px;background:var(--paper);color:var(--ink)}
+body.golden-digital footer strong {font-size:clamp(28px,3.5vw,48px);letter-spacing:-.04em}
+html[data-golden-motion="paused"] .digital-wave i,
+html[data-golden-motion="paused"] .gr-unified-player :is(.gr-logo-motion,.gr-logo-motion img) {animation-play-state:paused}
+html[data-golden-motion="paused"] .golden-hero-slide {transition:none}
+@media(min-width:751px) and (max-width:1120px) {
+  body.artist-home.golden-digital .campaign-hero .hero-copy {width:52%;padding-right:28px}
+  body.artist-home.golden-digital .campaign-hero #hero-title {font-size:7.7vw}
+  body.artist-home.golden-digital .campaign-hero #hero-title small {right:-40px;font-size:10px;padding:6px}
+}
+@media(min-width:751px) and (max-width:900px) {
+  body.golden-digital header .theme-toggle {position:absolute;top:14px;right:76px}
+  body.golden-digital header .site-cart {position:absolute;top:14px;right:20px}
+}
+@media(max-width:750px) {
+  body[data-site="goldenrama440"].golden-digital>header {padding:10px 20px 14px;min-height:0;gap:10px}
+  body.golden-digital header .brand-logo-slot {width:108px;height:52px}
+  body.golden-digital header .theme-toggle {top:14px;right:76px}
+  body.golden-digital header .site-cart {top:14px;right:20px}
+  body.golden-digital header nav.compact-nav.has-booking {gap:0 12px;padding-top:6px}
+  body.golden-digital header nav.compact-nav {gap:8px}
+  body.golden-digital header .nav-toggle {font-size:12px;min-height:44px;padding:8px 12px}
+  body.artist-home.golden-digital main {padding:0 16px}
+  body.artist-home.golden-digital .campaign-hero {height:auto;min-height:0;margin-top:16px;padding-top:320px;border-radius:18px}
+  body.artist-home.golden-digital .golden-hero-slides {width:100%;height:350px}
+  body.artist-home.golden-digital .campaign-hero .golden-hero-slide {object-position:center 30%}
+  body.artist-home.golden-digital .campaign-hero::after {height:350px;background:linear-gradient(0deg,#080b10 0%,#080b1000 40%)}
+  body.artist-home.golden-digital .campaign-hero .hero-copy {width:100%;height:auto;min-height:0;padding:0 26px 96px;margin:0;align-items:flex-start}
+  body.artist-home.golden-digital .campaign-hero #hero-title {font-size:clamp(57px,15.4vw,104px);max-width:85%}
+  body.artist-home.golden-digital .campaign-hero #hero-title :is(span,em) {display:block;line-height:.96}
+  body.artist-home.golden-digital .campaign-hero #hero-title small {right:-34px;bottom:6px;font-size:10px;padding:5px}
+  body.artist-home.golden-digital .campaign-hero .eyebrow {font-size:9px;margin:0 0 14px;letter-spacing:.13em}
+  body.artist-home.golden-digital .hero-alias {margin-top:16px;font-size:11px}
+  body.artist-home.golden-digital .campaign-hero .hero-copy #intro {font-size:15px;max-width:100%;margin-top:9px}
+  body.artist-home.golden-digital .hero-aujur {margin:8px 0 18px}
+  body.artist-home.golden-digital .hero-actions {gap:10px 16px}
+  body.artist-home.golden-digital .hero-actions .pill {font-size:12px;padding:12px 18px}
+  body.artist-home.golden-digital .golden-slide-controls {left:18px;bottom:18px;gap:4px}
+  body.artist-home.golden-digital .golden-slide-controls button {min-width:44px;height:44px}
+  .digital-motion-control {right:18px;bottom:18px}
+  .digital-wave {display:none}
+  body.golden-digital .artist-ribbon {gap:8px 18px;flex-wrap:wrap;padding:16px 4px}
+  body.golden-digital .artist-ribbon>span {flex:0 0 100%;font-size:10px}
+  body.golden-digital .artist-ribbon a {font-size:10px;min-height:44px}
+  body.golden-digital :is(.golden-posts,.platform-releases) {padding:38px 0}
+  body.golden-digital .gp-heading {align-items:flex-start;gap:16px}
+  body.golden-digital .gp-card {padding:18px}
+  body.golden-digital .artist-spotlight {padding:38px 0}
+  body.golden-digital .golden-streaming-entry {padding:24px}
+  body.golden-digital .golden-video-card {padding:14px}
+  body.golden-digital .gr-unified-player {padding:10px 12px;gap:9px;min-height:78px}
+  body.golden-digital .gr-logo-motion {display:none}
+  body.golden-digital .gr-play {width:44px;height:44px}
+  body.golden-digital .gr-art-shell {width:44px;height:44px}
+  body.golden-digital .gr-player-text strong {font-size:9px;letter-spacing:.04em}
+  body.golden-digital .gr-player-status {font-size:8px;margin-left:4px}
+  body.golden-digital .gr-player-track {font-size:12px}
+  body.golden-digital .gr-radio {font-size:10px;padding:8px}
+}
+@media(max-width:390px) {
+  body.artist-home.golden-digital .campaign-hero {padding-top:270px}
+  body.artist-home.golden-digital .golden-hero-slides,body.artist-home.golden-digital .campaign-hero::after {height:300px}
+  body.artist-home.golden-digital .campaign-hero .hero-copy {padding-inline:20px}
+  body.artist-home.golden-digital .golden-slide-controls button {min-width:44px}
+  body.artist-home.golden-digital .golden-slide-controls button[aria-label^="Show photo"] {display:none}
+  .digital-wave {display:flex;right:78px;bottom:29px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .digital-wave i {animation:none!important}
+  body.golden-digital :is(.spotlight-card,.golden-hero-slide,.album-open img) {transition:none!important}
+  body.golden-digital .spotlight-card:hover {transform:none}
+}
