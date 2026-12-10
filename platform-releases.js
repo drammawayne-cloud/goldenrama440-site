@@ -1,11 +1,13 @@
 import {normalizePlatformReleases} from './account-assets/platform-releases.js?v=20261130';
 const host=document.getElementById('platform-releases');
 if(host){
+ if(!document.getElementById('winning-player')){
  const own=document.createElement('section');own.className='golden-streaming-entry';
  const ownTitle=document.createElement('h2');ownTitle.textContent='Golden Rama Streaming';
  const ownCopy=document.createElement('p');ownCopy.textContent='Stream here with your Golden Rama account. Your membership and purchased recordings stay together on the website and app. You can also listen through your existing Spotify or Apple Music account below.';
  const ownLink=document.createElement('a');ownLink.href='/library/';ownLink.className='platform-streaming-button';ownLink.textContent='Stream with Golden Rama';
  own.append(ownTitle,ownCopy,ownLink);host.append(own);
+ }
  const heading=document.createElement('h2');heading.textContent='Latest releases';
  const sub=document.createElement('p');sub.textContent='Explore Golden Rama’s releases on your favorite music platforms.';
  const grid=document.createElement('div');

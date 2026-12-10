@@ -5,7 +5,7 @@ test('platform feed renders linked artwork, separate provider rows and preserves
  const host=new Element('section'),listeners={},timers=[];let fail=false;
  const apple={id:'apple:123',platform:'apple',title:'Golden Rama release',artist:'Golden Rama',releasedAt:'2026-01-01',url:'https://music.apple.com/us/album/test/123',artwork:'https://is1-ssl.mzstatic.com/a.jpg'};
  const spotify={...apple,id:'spotify:abc',platform:'spotify',url:'https://open.spotify.com/album/'+'A'.repeat(22),artwork:'https://i.scdn.co/image/test'};
- const document={hidden:false,getElementById:()=>host,createElement:tag=>new Element(tag),addEventListener:(e,f)=>listeners[e]=f};
+ const document={hidden:false,getElementById:id=>id==='platform-releases'?host:null,createElement:tag=>new Element(tag),addEventListener:(e,f)=>listeners[e]=f};
  const source=fs.readFileSync('platform-releases.js','utf8').replace(/^import[^\n]+\n/,'');
  vm.runInNewContext(source,{document,normalizePlatformReleases,fetch:async()=>{if(fail)throw Error('offline');return {ok:true,json:async()=>({site:'goldenrama440',items:[apple,spotify]})};},setInterval:f=>timers.push(f),AbortSignal,Date,Error,URL,console});
  await new Promise(setImmediate);
@@ -17,7 +17,7 @@ test('platform feed renders linked artwork, separate provider rows and preserves
 });
 test('Golden Rama streaming and both provider destinations remain available when release discovery is offline',async()=>{
  const {normalizePlatformReleases}=await import('../account-assets/platform-releases.js');const host=new Element('section');
- const document={hidden:false,getElementById:()=>host,createElement:tag=>new Element(tag),addEventListener:()=>{}};
+ const document={hidden:false,getElementById:id=>id==='platform-releases'?host:null,createElement:tag=>new Element(tag),addEventListener:()=>{}};
  const source=fs.readFileSync('platform-releases.js','utf8').replace(/^import[^\n]+\n/,'');
  vm.runInNewContext(source,{document,normalizePlatformReleases,fetch:async()=>{throw Error('offline');},setInterval:()=>{},AbortSignal,Date,Error,URL,console});await new Promise(setImmediate);
  const own=host.children[0];assert.equal(own.children[0].textContent,'Golden Rama Streaming');assert.equal(own.children[2].href,'/library/');
