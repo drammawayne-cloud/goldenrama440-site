@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const pages = ['index.html', 'contact.html', 'biography.html', 'merch.html', 'membership.html', 'live.html', 'catalog.html'];
+const pages = ['index.html', 'contact.html', 'biography.html', 'merch.html', 'membership.html', 'live.html', 'catalog.html', 'player/index.html'];
 const required = ['site.js', 'style.css', 'golden-radio.js', 'golden-radio.css', 'brand-logo.png', 'catalog-deeplink.js', 'catalog-public-previews.js', 'home-public-previews.js', 'home-music-browser.js', 'golden-music-catalog.json', 'golden-preview-player.js', 'golden-bundle-shop.js', 'golden-bundle-shop.css', 'black-white-preview.js', 'black-white-preview.css'];
 let checked = 0;
 for (const file of [...pages, ...required]) {

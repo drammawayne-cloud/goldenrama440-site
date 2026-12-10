@@ -4,14 +4,19 @@ import {openGoldenSignIn} from './account-assets/golden-sign-in.js?v=20261128';
 import {accountIdentity} from './account-assets/account-view.js?v=20261125-library1';
 import {siteFetch} from './account-assets/site-context.js?v=20261130-native';
 import {recordingAccess, playbackSource, playbackLimit, createPlaybackGuard, trackKey} from './account-assets/winning-player-access.js?v=20261210';
+import {playerSource, sourceLink, filterRecordings, savePlayerHandoff, readPlayerHandoff, nextRecording} from './account-assets/winning-player-model.js?v=20261210-full';
+import {createFullPlayerView} from './player/full-player-view.js?v=20261210-full';
 
 const root = document.getElementById('winning-player');
 if (root) {
+  const full = root.dataset.layout === 'full';
   const token = () => sessionStorage.getItem('rr_artist_token') || '';
   const identity = () => accountIdentity(token());
   const guard = createPlaybackGuard(identity);
   let tracks = [], selected = null, library = {}, owner = identity(), libraryEpoch = 0;
   let preview = true, loading = false, activeKey = '', accessAt = 0;
+  let view = 'browse', group = '', groupField = '', queued = [], shuffled = false, repeated = false, fullView = null;
+  let resumePosition = 0, completing = false;
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -31,7 +36,9 @@ if (root) {
   symbol.src = '/assets/brands/winning-player/symbol-gold-on-black-v1.png';
   symbol.alt = ''; symbol.width = 88; symbol.height = 88;
   brandName.append(el('p', 'winning-eyebrow', 'GOLDEN RAMA / ON DEMAND'), el('h2', '', 'The Winning Player'));
-  branding.append(symbol, brandName);
+  const openPlayer = link('', '/player/'); openPlayer.setAttribute('aria-label', 'Open the full Winning Player');
+  openPlayer.append(symbol); openPlayer.addEventListener('click', saveHandoff);
+  branding.append(openPlayer, brandName);
   heading.append(branding, el('p', 'winning-intro', 'Your choice. Your sound. Your Golden Rama.'));
   header.append(heading, link('Your music library ↗', '/library/'));
   const layout = el('div', 'winning-layout'), card = el('article', 'winning-now');
@@ -63,12 +70,38 @@ if (root) {
   const count = el('p', 'winning-count');
   const list = el('ol', 'winning-tracks'); list.setAttribute('aria-label', 'Golden Rama recordings');
   catalog.append(toolbar, count, list); layout.append(card, catalog); root.replaceChildren(header, layout);
+  if (full) fullView = createFullPlayerView({root, parts:{art,title,artist,label,controls,timeline,status,actions,media,toolbar,count,list,search,filter},
+    onView:changeView, onSelectGroup:(field,name)=>{groupField=field;group=name;renderList();},
+    onPlay:()=>void toggle(), onSignIn:()=>token()?window.location.assign(sourceLink('website')+'account.html'):signIn(),
+    onShuffle:()=>{shuffled=!shuffled;updateView();}, onRepeat:()=>{repeated=!repeated;updateView();},
+    onQueue:()=>changeView('queue'), onVolume:value=>{media.volume=Math.max(0,Math.min(1,value));}, onShare:shareSelected});
+  if (!full) for (const entry of document.querySelectorAll?.('a[href="/player/"]') || []) {
+    if (entry !== openPlayer) entry.addEventListener('click', saveHandoff);
+  }
+
+  function saveHandoff() {
+    if (selected) savePlayerHandoff(sessionStorage, {id:trackKey(selected), position:activeKey ? media.currentTime : 0, playing:!media.paused});
+  }
+  function updateView() {
+    fullView?.update({selected,tracks,view,group,queue:queued,playing:!media.paused,loading,signedIn:Boolean(token()),shuffle:shuffled,repeat:repeated});
+  }
+  function changeView(nextView) {
+    view=nextView;group='';groupField='';search.value='';filter.value=view==='library'?'owned':'all';renderList();
+  }
+  async function shareSelected() {
+    if (!selected) return;
+    const url=new URL('/player/',playerSource.website);url.searchParams.set('track',trackKey(selected));
+    const data={title:selected.title+' — '+(selected.artist||playerSource.artist),text:(selected.description?.[0]||'Listen on The Winning Player.').split(/(?<=[.!?])\s/)[0],url:url.href};
+    try {
+      if(navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(data.url);status.textContent='Recording link copied.'; }
+    } catch(error) { if(error.name!=='AbortError'){status.replaceChildren(el('span','','Share this recording: '),link(selected.title,url.href));} }
+  }
 
   function access(track) { return recordingAccess(track, owner === identity() ? library : {}); }
   function visibleTracks() {
-    const query = search.value.trim().toLowerCase();
-    return tracks.filter(track => (!query || `${track.title} ${track.artist}`.toLowerCase().includes(query)) &&
-      (filter.value !== 'member' || track.memberOnly) && (filter.value !== 'owned' || !access(track).preview));
+    if (full && view === 'queue') return queued;
+    return filterRecordings(tracks,{query:search.value,filter:filter.value,artist:groupField==='artist'?group:'',collection:groupField==='collection'?group:''},access);
   }
   function renderList() {
     const visible = visibleTracks(); count.textContent = `${visible.length} ${visible.length === 1 ? 'recording' : 'recordings'}`;
@@ -80,14 +113,23 @@ if (root) {
       const info = el('span', 'winning-track-info');
       info.append(el('strong', '', track.title), el('small', '', track.artist || 'Golden Rama'));
       const state = access(track); const badge = el('span', 'winning-track-access', state.kind === 'unavailable' ? 'Locked' : state.preview ? 'Preview' : 'Full track');
-      control.append(el('span', 'winning-track-number', String(index + 1).padStart(2, '0')), cover, info, badge); row.append(control); return row;
+      control.append(el('span', 'winning-track-number', String(index + 1).padStart(2, '0')), cover, info, badge); row.append(control);
+      if (full) {
+        const queueControl=button(view==='queue'?'×':'+', (view==='queue'?'Remove from queue: ':'Add to queue: ')+track.title,()=>{
+          if(view==='queue')queued.splice(index,1);else if(queued.length<200){queued.push(track);status.textContent=track.title+' added to queue.';}
+          else status.textContent='Your queue is full. Remove a recording to add another.';
+          renderList();
+        });queueControl.className='wp-queue-add';row.append(queueControl);
+      }
+      return row;
     }));
-    if (!visible.length) list.append(el('li', 'winning-empty', filter.value === 'owned' ? (token() ? 'No full recordings match this view. Check your library or choose All music.' : 'Sign in to see recordings included with your account.') : 'No recordings match. Try another search.'));
+    if (!visible.length) list.append(el('li', 'winning-empty', full&&view==='queue'?'Your queue is empty. Add recordings with + while browsing.':filter.value === 'owned' ? (token() ? 'No full recordings match this view. Check your library or choose All music.' : 'Sign in to see recordings included with your account.') : 'No recordings match. Try another search.'));
+    updateView();
   }
   function renderActions() {
     actions.replaceChildren();
-    if (!token()) actions.append(button('Sign in', 'Sign in to Golden Rama', signIn));
-    if (selected && access(selected).preview) actions.append(link(selected.memberOnly ? 'Explore membership ↗' : 'Get this recording ↗', selected.memberOnly ? '/membership.html' : '/catalog.html?q=' + encodeURIComponent(selected.title)));
+    if (!token() && !full) actions.append(button('Sign in', 'Sign in to Golden Rama', signIn));
+    if (selected && access(selected).preview) actions.append(link(selected.memberOnly ? 'Explore membership ↗' : 'Get this recording ↗', sourceLink(selected.memberOnly ? 'membership' : 'catalog',selected.title)));
   }
   function renderSelected() {
     if (!selected) return;
@@ -97,20 +139,27 @@ if (root) {
     media.setAttribute('aria-label', selected.title);
     const state = access(selected); label.textContent = state.kind === 'unavailable' ? 'SELECTED RECORDING' : state.preview ? '30-SECOND PREVIEW' : 'YOUR FULL RECORDING';
     renderActions();
+    media.dataset.artistSite=playerSource.site;
+    media.dataset.recordingId=trackKey(selected);
+    updateView();
   }
   function clearMedia() {
     guard.invalidate(); media.pause(); media.removeAttribute('src'); media.load();
-    activeKey = ''; loading = false; seek.disabled = true; seek.value = '0'; elapsed.textContent = total.textContent = '0:00'; updateControls();
+    activeKey = ''; loading = false; completing=false;resumePosition=0;seek.disabled = true; seek.value = '0'; elapsed.textContent = total.textContent = '0:00'; updateControls();
   }
   function choose(track, start) {
     if (selected && trackKey(selected) === trackKey(track)) { if (start) void toggle(); return; }
-    clearMedia(); selected = track; renderSelected(); renderList(); status.textContent = access(track).preview ? 'Preview the music. Sign in for your full recordings.' : 'Ready to play.';
+    clearMedia(); selected = track; renderSelected(); renderList(); updateControls();status.textContent = access(track).preview ? 'Preview the music. Sign in for your full recordings.' : 'Ready to play.';
     if (start) void startPlayback();
   }
-  function step(direction) {
-    const visible = visibleTracks(); if (!visible.length) return;
-    const index = visible.findIndex(track => selected && trackKey(track) === trackKey(selected));
-    choose(visible[(index + direction + visible.length) % visible.length], true);
+  function step(direction, ended=false) {
+    const visible = full&&view==='queue'?tracks:visibleTracks();
+    const nextItem=nextRecording({tracks:visible,currentKey:selected&&trackKey(selected),keyOf:trackKey,direction,queued:full?queued:[],shuffle:shuffled,repeat:repeated,ended});
+    if(!nextItem)return false;
+    if(nextItem.consume)queued.shift();
+    if(selected&&trackKey(nextItem.track)===trackKey(selected)){clearMedia();void startPlayback();renderList();}
+    else choose(nextItem.track,true);
+    return true;
   }
   async function api(path, data) {
     const response = await siteFetch('/api/addon/' + path, {method: data ? 'POST' : 'GET', headers: {Authorization: 'Bearer ' + token(), ...(data ? {'Content-Type': 'application/json', 'X-Rich-Row-Request': '1'} : {})}, body: data ? JSON.stringify(data) : undefined, signal: AbortSignal.timeout(30000)});
@@ -124,15 +173,17 @@ if (root) {
     if (state.kind === 'unavailable') { status.textContent = 'Sign in or open your library to check access to this recording.'; renderActions(); return; }
     loading = true; updateControls(); status.textContent = 'Loading recording…';
     try {
-      const file = state.kind === 'preview' ? {url: state.url} : state.kind === 'member' ? await api('artist-member-stream', {site: 'goldenrama440', product_id: state.id}) : await api('golden-purchases/file?id=' + encodeURIComponent(state.id));
+      const file = state.kind === 'preview' ? {url: state.url} : state.kind === 'member' ? await api('artist-member-stream', {site: playerSource.site, product_id: state.id}) : await api('golden-purchases/file?id=' + encodeURIComponent(state.id));
       if (!current()) return;
       const source = playbackSource(file, state); preview = source.preview;
       media.src = source.url; activeKey = trackKey(chosen); label.textContent = preview ? '30-SECOND PREVIEW' : 'YOUR FULL RECORDING';
+      completing=false;
       await media.play();
       if (!current()) return;
       status.textContent = preview ? 'Preview · 30 seconds' : 'Playing your recording.';
+      updateView();
     } catch (error) {
-      if (current()) { clearMedia(); status.textContent = error.name === 'NotAllowedError' ? 'Press play to start the recording.' : error.message; }
+      if (current()) { if(error.name!=='NotAllowedError')clearMedia(); status.textContent = error.name === 'NotAllowedError' ? 'Press play to start the recording.' : error.message; }
     } finally { if (current()) { loading = false; updateControls(); } }
   }
   async function toggle() {
@@ -148,23 +199,30 @@ if (root) {
     play.textContent = loading ? '…' : media.paused ? '▶' : 'Ⅱ';
     play.setAttribute('aria-label', (media.paused ? 'Play ' : 'Pause ') + (selected?.title || 'selected recording'));
     card.classList.toggle('is-playing', !media.paused);
+    updateView();
   }
   function updateTime() {
     const limit = playbackLimit(media.duration, preview);
-    if (preview && media.currentTime >= limit && !media.paused) { media.pause(); status.textContent = 'Preview finished. Open the recording or membership options below.'; }
+    if (preview && media.currentTime >= limit && !media.paused) { media.pause(); status.textContent = 'Preview finished. Open the recording or membership options.'; }
     seek.max = String(limit); seek.value = String(Math.min(media.currentTime || 0, limit)); seek.disabled = !activeKey || !limit;
     elapsed.textContent = clock(Math.min(media.currentTime || 0, limit)); total.textContent = clock(limit);
   }
   seek.addEventListener('input', () => { if (activeKey) media.currentTime = Math.min(Number(seek.value), playbackLimit(media.duration, preview)); });
   for (const event of ['play', 'pause', 'ended']) media.addEventListener(event, updateControls);
   for (const event of ['timeupdate', 'durationchange', 'loadedmetadata', 'seeking']) media.addEventListener(event, updateTime);
+  media.addEventListener('loadedmetadata',()=>{if(resumePosition){media.currentTime=Math.min(resumePosition,Math.max(0,playbackLimit(media.duration,preview)-.2));resumePosition=0;}});
   media.addEventListener('error', () => { if (activeKey) { loading = false; status.textContent = 'Playback was interrupted. Press play to reconnect.'; updateControls(); } });
   media.addEventListener('play', () => {
     if (owner !== identity()) { clearMedia(); checkAccount(); return; }
     if (preview && media.currentTime >= playbackLimit(media.duration, true)) media.currentTime = 0;
   });
-  media.addEventListener('ended', () => { status.textContent = preview ? 'Preview finished. Open the recording or membership options below.' : 'Recording finished. Choose your next song.'; });
-  search.addEventListener('input', renderList); filter.addEventListener('change', renderList);
+  media.addEventListener('ended', () => {
+    if(completing)return;completing=true;
+    // Preview playback never silently rolls into a longer, protected recording.
+    if(full&&!preview&&step(1,true))return;
+    status.textContent = preview ? 'Preview finished. Open the recording or membership options.' : 'Recording finished. Choose your next song.';
+  });
+  search.addEventListener('input',()=>{if(full){view='browse';group='';groupField='';}renderList();}); filter.addEventListener('change', renderList);
   async function signIn() {
     status.textContent = 'Opening Golden Rama sign-in…';
     try { await openGoldenSignIn({role: 'customer', onSuccess: () => { checkAccount(); void refreshAccess(); }}); }
@@ -184,19 +242,29 @@ if (root) {
       const [members, purchases] = await Promise.all([api('artist-member-library?site=goldenrama440'), api('golden-purchases/library')]);
       if (request !== libraryEpoch || forOwner !== identity()) return;
       library = {members: members.items || [], purchases: purchases.items || []}; owner = forOwner; accessAt = Date.now();
+      if (activeKey && !preview && selected && access(selected).preview) { clearMedia();status.textContent='Your access changed. The available preview is ready.'; }
       renderSelected(); renderList();
     } catch (error) { if (request === libraryEpoch && forOwner === identity()) status.textContent = error.message + ' You can still use available previews.'; }
   }
   function setTracks(nextTracks) {
     tracks = nextTracks;
+    queued=queued.map(t=>tracks.find(n=>trackKey(n)===trackKey(t))).filter(Boolean);
     if (!selected && tracks.length) choose(tracks[0], false);
-    else { const updated = tracks.find(track => trackKey(track) === trackKey(selected)); if (updated) selected = updated; renderList(); }
+    else { const updated = tracks.find(track => trackKey(track) === trackKey(selected));
+      if(updated){selected=updated;renderSelected();}else if(selected){clearMedia();selected=null;if(tracks.length)choose(tracks[0],false);}
+      renderList(); }
   }
-  void loadLiveCatalog().then(data => { setTracks(data.tracks); watchLiveCatalog(setTracks); }).catch(() => {
+  const catalogReady=loadLiveCatalog().then(data => { setTracks(data.tracks); watchLiveCatalog(setTracks); }).catch(() => {
     status.textContent = 'The catalog is temporarily unavailable.';
     actions.append(link('Open your library ↗', '/library/'), button('Try again', 'Reload the music catalog', () => { void loadLiveCatalog().then(data => { setTracks(data.tracks); watchLiveCatalog(setTracks); }).catch(() => { status.textContent = 'The catalog is still unavailable. Please try again shortly.'; }); }));
   });
-  void refreshAccess();
+  const accessReady=refreshAccess();
+  if(full)void Promise.all([catalogReady,accessReady]).then(()=>{
+    const handoff=readPlayerHandoff(sessionStorage), requested=new URLSearchParams(window.location.search).get('track');
+    const wanted=requested||handoff?.id,track=tracks.find(t=>trackKey(t)===wanted);
+    if(!track)return;choose(track,false);
+    if(!requested&&handoff){resumePosition=handoff.position;if(handoff.playing)void startPlayback();}
+  });
   setInterval(() => { checkAccount(); if (!document.hidden && token() && Date.now() - accessAt > 60000) void refreshAccess(); }, 5000);
   window.addEventListener('storage', checkAccount);
   window.addEventListener('pagehide', clearMedia);
