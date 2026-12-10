@@ -75,14 +75,14 @@ body.artist-home.golden-digital .campaign-hero #hero-title small {
   color:#f1c76b;letter-spacing:.12em;border:1px solid #8c7545;border-radius:6px;padding:7px 8px;
 }
 body.artist-home.golden-digital .hero-alias {
-  margin:24px 0 0;font:700 12px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;
-  letter-spacing:.3em;text-transform:uppercase;color:#c0c6ce;
+  margin:24px 0 0;font:800 clamp(26px,3vw,40px)/1.15 Inter,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;color:#eceff3;
 }
 body.artist-home.golden-digital .campaign-hero .hero-copy #intro {
   margin:12px 0 0;max-width:350px;font:400 17px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;color:#e0e3e8;
 }
 body.artist-home.golden-digital .hero-aujur {
-  margin:10px 0 25px;font:500 12px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;color:#b8bec8;letter-spacing:.06em;
+  margin:14px 0 25px;max-width:440px;font:750 clamp(22px,2.3vw,32px)/1.2 Inter,"Helvetica Neue",Arial,sans-serif;color:#f1c76b;letter-spacing:-.025em;text-wrap:balance;
 }
 body.artist-home.golden-digital .hero-actions {gap:14px 20px}
 body.artist-home.golden-digital .hero-actions .pill {
@@ -190,7 +190,7 @@ html[data-golden-motion="paused"] .golden-hero-slide {transition:none}
   body.artist-home.golden-digital .campaign-hero #hero-title :is(span,em) {display:block;line-height:.96}
   body.artist-home.golden-digital .campaign-hero #hero-title small {right:-34px;bottom:6px;font-size:10px;padding:5px}
   body.artist-home.golden-digital .campaign-hero .eyebrow {font-size:9px;margin:0 0 14px;letter-spacing:.13em}
-  body.artist-home.golden-digital .hero-alias {margin-top:16px;font-size:11px}
+  body.artist-home.golden-digital .hero-alias {margin-top:16px;font-size:28px}
   body.artist-home.golden-digital .campaign-hero .hero-copy #intro {font-size:15px;max-width:100%;margin-top:9px}
   body.artist-home.golden-digital .hero-aujur {margin:8px 0 18px}
   body.artist-home.golden-digital .hero-actions {gap:10px 16px}
