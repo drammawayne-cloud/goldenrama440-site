@@ -60,7 +60,7 @@ body.artist-home.golden-digital .campaign-hero .eyebrow {
   color:#e3c989; margin:0 0 22px;
 }
 body.artist-home.golden-digital .campaign-hero #hero-title {
-  position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end;width:100%;font-family:Inter,"Helvetica Neue",Arial,sans-serif;
+  position:relative;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:0;align-items:end;width:100%;font-family:Inter,"Helvetica Neue",Arial,sans-serif;
   font-size:clamp(64px,7.8vw,116px); font-weight:850; letter-spacing:-.07em; line-height:.91;
   margin:0; padding-right:4px; color:#f6f7f8;
 }
@@ -72,13 +72,11 @@ body.artist-home.golden-digital .campaign-hero #hero-title em {
   grid-column:1;font-style:normal;color:#f1c76b;
 }
 body.artist-home.golden-digital .campaign-hero #hero-title small {
-  position:relative;grid-column:2;grid-row:2;bottom:auto;right:auto;display:block;
-  font:950 clamp(38px,4.6vw,70px)/.95 Inter,"Helvetica Neue",Arial,sans-serif;
-  color:#17130b;letter-spacing:-.075em;white-space:nowrap;text-align:center;
-  padding:14px 17px 15px 12px;border:2px solid #ffe8a7;border-radius:14px;
-  background:linear-gradient(145deg,#fff1bf 0%,#e5b247 45%,#ffe394 70%,#b77b21 100%);
-  box-shadow:0 6px 0 #77511d,0 14px 30px #0008,inset 0 2px 0 #fff8;
-  text-shadow:0 1px 0 #ffefb5;transform:rotate(-3deg);margin:0 0 9px;
+  position:relative;grid-column:2;grid-row:2;bottom:auto;right:auto;display:flex;align-items:center;justify-content:flex-start;align-self:stretch;min-width:0;
+  font:950 1em/.94 Inter,"Helvetica Neue",Arial,sans-serif;
+  color:#f1c76b;letter-spacing:-.075em;white-space:nowrap;text-align:left;
+  padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  text-shadow:none;transform:none;margin:0;
 }
 body.artist-home.golden-digital .hero-alias {
   margin:24px 0 0;font:800 clamp(26px,3vw,40px)/1.15 Inter,"Helvetica Neue",Arial,sans-serif;
@@ -172,7 +170,6 @@ html[data-golden-motion="paused"] .golden-hero-slide {transition:none}
 @media(min-width:751px) and (max-width:1120px) {
   body.artist-home.golden-digital .campaign-hero .hero-copy {width:52%;padding-right:28px}
   body.artist-home.golden-digital .campaign-hero #hero-title {font-size:7.7vw}
-  body.artist-home.golden-digital .campaign-hero #hero-title small {font-size:clamp(36px,4.6vw,52px);padding:12px 14px 13px 10px}
 }
 @media(min-width:751px) and (max-width:900px) {
   body.golden-digital header .theme-toggle {position:absolute;top:14px;right:76px}
@@ -192,9 +189,9 @@ html[data-golden-motion="paused"] .golden-hero-slide {transition:none}
   body.artist-home.golden-digital .campaign-hero .golden-hero-slide {object-position:center 30%}
   body.artist-home.golden-digital .campaign-hero::after {height:350px;background:linear-gradient(0deg,#080b10 0%,#080b1000 40%)}
   body.artist-home.golden-digital .campaign-hero .hero-copy {width:100%;height:auto;min-height:0;padding:0 26px 96px;margin:0;align-items:flex-start}
-  body.artist-home.golden-digital .campaign-hero #hero-title {font-size:clamp(57px,15.4vw,104px);max-width:100%;grid-template-columns:minmax(0,1fr)}
+  body.artist-home.golden-digital .campaign-hero #hero-title {font-size:clamp(46px,15.4vw,104px);max-width:100%;grid-template-columns:max-content minmax(0,1fr)}
   body.artist-home.golden-digital .campaign-hero #hero-title :is(span,em) {display:block;line-height:.96}
-  body.artist-home.golden-digital .campaign-hero #hero-title small {grid-column:1;grid-row:3;justify-self:start;font-size:76px;line-height:.95;padding:12px 24px 14px 18px;margin:18px 0 12px}
+  body.artist-home.golden-digital .campaign-hero #hero-title small {grid-column:2;grid-row:2;justify-self:stretch;font-size:1em;line-height:.96;padding:0;margin:0}
   body.artist-home.golden-digital .campaign-hero .eyebrow {font-size:9px;margin:0 0 14px;letter-spacing:.13em}
   body.artist-home.golden-digital .hero-alias {margin-top:16px;font-size:28px}
   body.artist-home.golden-digital .campaign-hero .hero-copy #intro {font-size:15px;max-width:100%;margin-top:9px}
