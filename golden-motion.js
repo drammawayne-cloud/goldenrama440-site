@@ -1,14 +1,17 @@
 (()=>{'use strict';
-const intro=()=>{
+let dismissIntro=()=>{};
+const intro=(explicitSound=false)=>{
  const overlay=document.getElementById('gr-intro'),logo=overlay?.querySelector('.gr-intro-logo');
  if(!overlay||!logo)return;
- let finished=false,frame=0;
- const onKey=e=>{if(e.key==='Escape')finish()};
- const finish=()=>{if(finished)return;finished=true;cancelAnimationFrame(frame);document.removeEventListener('keydown',onKey);overlay.classList.add('gr-exit');document.documentElement.classList.add('gr-intro-done');setTimeout(()=>overlay.remove(),750)};
+ let finished=false,frame=0,blastTimer=0,exploded=false;
+ const sound=window.GoldenIntroSound;
+ const onKey=e=>{if(e.key==='Escape'){sound?.stop();finish()}};
+ const finish=()=>{if(finished)return;finished=true;cancelAnimationFrame(frame);clearTimeout(blastTimer);document.removeEventListener('keydown',onKey);overlay.classList.add('gr-exit');document.documentElement.classList.add('gr-intro-done');setTimeout(()=>overlay.remove(),750)};
+ dismissIntro=()=>{sound?.stop();finish();overlay.remove()};
  document.addEventListener('keydown',onKey);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(finish,1000);return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){sound?.start(overlay,undefined,{allowSound:explicitSound});setTimeout(finish,explicitSound?3000:1000);return}
  const explode=()=>{
-  if(finished)return;
+  if(finished||exploded)return;exploded=true;
   const canvas=document.createElement('canvas');canvas.className='gr-explosion';canvas.setAttribute('aria-hidden','true');overlay.append(canvas);
   const ctx=canvas.getContext('2d');if(!ctx){finish();return}
   const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,1.5);
@@ -33,7 +36,11 @@ const intro=()=>{
   };
   frame=requestAnimationFrame(draw);
  };
- setTimeout(explode,1750);
+ blastTimer=setTimeout(explode,1750);
+ sound?.start(overlay,elapsed=>{
+  if(finished||exploded){sound.stop();return}
+  clearTimeout(blastTimer);blastTimer=setTimeout(explode,Math.max(0,1750-elapsed*1000));
+ });
  setTimeout(finish,4500);
 };
 const start=()=>{
@@ -46,12 +53,14 @@ const start=()=>{
  targets.forEach(el=>{el.classList.add('motion-reveal');observer.observe(el)});
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-// Browser back/forward cache can restore an already dismissed intro.
-window.addEventListener('pageshow',e=>{
- if(!e.persisted||!document.body.classList.contains('artist-home'))return;
- const logo=document.querySelector('header .brand-logo-image');
+const replay=explicitSound=>{
+ if(!document.body.classList.contains('artist-home'))return;
+ dismissIntro();
  const overlay=document.createElement('div');overlay.id='gr-intro';overlay.className='gr-intro';overlay.setAttribute('aria-label','Golden Rama 440 introduction');
  const img=document.createElement('img');img.src='brand-logo.png?v=20260929';img.className='gr-intro-logo';img.alt='Golden Rama 440';overlay.append(img);document.body.prepend(overlay);
- document.documentElement.classList.remove('gr-intro-done');intro();
-});
+ document.documentElement.classList.remove('gr-intro-done');intro(explicitSound);
+};
+window.addEventListener('golden:replayintro',()=>replay(true));
+// Browser back/forward cache can restore an already dismissed intro.
+window.addEventListener('pageshow',e=>{if(e.persisted)replay(false)});
 })();

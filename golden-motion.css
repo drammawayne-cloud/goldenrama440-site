@@ -1,4 +1,4 @@
-/* Golden Rama motion system — no autoplay audio or forced loading overlay. */
+/* Golden Rama motion system; sound playback respects browser permissions. */
 @media (prefers-reduced-motion: no-preference) {
   html {scroll-behavior:smooth}
   body.artist-home .brand-logo-image {animation:goldenLogoEnter 1.25s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
@@ -36,3 +36,11 @@
 .gr-intro.gr-detonating .gr-intro-logo{animation:gr-bomb-burst .85s ease-out forwards}
 @keyframes gr-bomb-burst{0%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 20px #e7bb5e)}12%{transform:scale(1.07) rotate(-2deg);filter:brightness(1.8)}30%{opacity:1;transform:scale(1.18) rotate(1deg);filter:brightness(2) blur(1px)}100%{opacity:0;transform:scale(1.65);filter:brightness(2) blur(18px)}}
 @media(prefers-reduced-motion:reduce){.gr-explosion{display:none}.gr-intro.gr-detonating .gr-intro-logo{animation:none;opacity:1;transform:none;filter:none}}
+
+/* Accessible sound/replay control, separate from the radio and motion pause. */
+.gr-intro-sound{position:absolute;right:28px;top:24px;z-index:9;width:44px;height:44px;display:grid;place-items:center;border:1px solid #6c5b36;border-radius:10px;background:#151a22;color:#f1c76b;cursor:pointer}
+.gr-intro-sound svg{width:21px;height:21px}
+.gr-intro-sound:focus-visible{outline:3px solid #f1c76b;outline-offset:4px}
+.gr-intro-sound[data-playing=true]{border-color:#f1c76b;background:#342a17}
+.gr-intro .gr-intro-sound{top:auto;bottom:24px;z-index:3}
+@media(max-width:600px){.gr-intro-sound{right:18px;top:18px}}
