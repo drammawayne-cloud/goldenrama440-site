@@ -2,7 +2,7 @@
 .winning-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
 .winning-brand{display:flex;align-items:center;gap:18px;min-width:0}
 .winning-brand>div{min-width:0}
-.winning-symbol{display:block;flex-shrink:0;object-fit:contain;width:88px;height:88px;border:1px solid #e8be5840;border-radius:20px;background:#0b0c0e}
+.winning-symbol{display:block;flex-shrink:0;object-fit:contain;width:88px;height:88px;padding:6px;border:1px solid #e8be5840;border-radius:50%;background:#0b0c0e}
 #winning-player .winning-heading h2{margin:5px 0 10px;color:var(--wp-ink);font-size:clamp(28px,3.3vw,44px);line-height:1.1;letter-spacing:-.04em}
 .winning-eyebrow{color:var(--wp-gold);font:750 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.14em;margin:0}
 .winning-intro{margin:12px 0 0;color:var(--wp-muted)}
@@ -41,6 +41,6 @@
 html[data-theme=light] #winning-player{--wp-panel:#fff;--wp-ink:#17202d;--wp-muted:#4d5969;--wp-line:#22334a30;--wp-gold:#795614;background:#f1f3f7}
 html[data-theme=light] #winning-player .winning-play{background:#f1c76b;color:#101319;border-color:#f1c76b}
 .spotlight-card .winning-entry-title{display:flex;align-items:center;gap:14px}
-.spotlight-card .winning-entry-symbol{display:block;flex-shrink:0;width:56px;height:56px;object-fit:contain;border-radius:14px;border:1px solid #e8be5840;background:#0b0c0e}
-@media(max-width:760px){.winning-brand{gap:14px}.winning-symbol{width:64px;height:64px;border-radius:15px}#winning-player .winning-heading h2{font-size:clamp(24px,6.8vw,30px);margin-bottom:0}.winning-eyebrow{font-size:9px;letter-spacing:.1em}}
+.spotlight-card .winning-entry-symbol{display:block;flex-shrink:0;width:56px;height:56px;padding:4px;object-fit:contain;border-radius:50%;border:1px solid #e8be5840;background:#0b0c0e}
+@media(max-width:760px){.winning-brand{gap:14px}.winning-symbol{width:64px;height:64px;padding:4px}#winning-player .winning-heading h2{font-size:clamp(24px,6.8vw,30px);margin-bottom:0}.winning-eyebrow{font-size:9px;letter-spacing:.1em}}
 @media(max-width:760px){#winning-player{padding:22px 18px;margin:32px 0;border-radius:18px}.winning-heading{align-items:start;flex-direction:column;gap:8px}.winning-layout{grid-template-columns:minmax(0,1fr);gap:22px}.winning-now{padding:20px}.winning-art{width:180px}.winning-tracks{max-height:440px}.winning-toolbar{align-items:stretch;flex-direction:column}.winning-filter{max-width:none}.winning-track{gap:9px;padding:12px 8px}.winning-track-number{display:none}.winning-track-info strong{font-size:13px}.winning-track-access{font-size:9px}}
