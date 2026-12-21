@@ -67,7 +67,29 @@ export function createFullPlayerView({root, parts, onView, onSelectGroup, onPlay
       columns.hidden=view==='artists'||view==='collections' ? !group : false;
       if(!discovery.hidden){
         const field=view==='artists'?'artist':'collection', groups=catalogGroups(tracks,field),signature=JSON.stringify([field,groups]);
-        if(signature!==groupSignature){groupSignature=signature;discovery.replaceChildren(...groups.map(item=>{const b=btn('',`Browse ${item.name}`,()=>onSelectGroup(field,item.name));b.className='wp-discovery-card';const cover=el('img');cover.src=publicCatalogAsset(item.art)||'/brand-icon-512.png';cover.alt='';cover.loading='lazy';const info=el('span');info.append(el('strong','',item.name),el('small','',`${item.count} recordings`));b.append(cover,info,el('span','wp-card-arrow','↗'));return b;}));}
+        if(signature!==groupSignature){
+          groupSignature=signature;
+          const cards=groups.map(item=>{
+            const b=btn('',`Browse ${item.name}`,()=>onSelectGroup(field,item.name));
+            b.className='wp-discovery-card';
+            const cover=el('img');cover.src=publicCatalogAsset(item.art)||'/brand-icon-512.png';
+            cover.alt='';cover.loading='lazy';
+            const info=el('span');
+            info.append(el('strong','',item.name),el('small','',`${item.count} recordings`));
+            b.append(cover,info,el('span','wp-card-arrow','↗'));
+            return b;
+          });
+          // A separate collection keeps the artist's member library and queue intact.
+          if(field==='collection'){
+            const album=anchor('','https://richrowrecords.com/winning-race/player/','wp-discovery-card');
+            const art=el('img');art.src='/assets/brands/winning-player/symbol-gold-on-black-v1.png';art.alt='';
+            const info=el('span');
+            info.append(el('strong','','The Winning Race Soundtrack'),el('small','','Rich Row Records · 96 songs'));
+            album.append(art,info,el('span','wp-card-arrow','↗'));
+            cards.unshift(album);
+          }
+          discovery.replaceChildren(...cards);
+        }
       }
       recordings.hidden=!discovery.hidden;
     }

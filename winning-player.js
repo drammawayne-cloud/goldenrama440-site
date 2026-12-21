@@ -5,7 +5,7 @@ import {accountIdentity} from './account-assets/account-view.js?v=20261125-libra
 import {siteFetch} from './account-assets/site-context.js?v=20261130-native';
 import {recordingAccess, playbackSource, playbackLimit, createPlaybackGuard, trackKey} from './account-assets/winning-player-access.js?v=20261210';
 import {playerSource, sourceLink, recordingShareURL, filterRecordings, savePlayerHandoff, readPlayerHandoff, nextRecording} from './account-assets/winning-player-model.js?v=20261210-share';
-import {createFullPlayerView} from './player/full-player-view.js?v=20261210-full';
+import {createFullPlayerView} from './player/full-player-view.js?v=20261221-race';
 import {sharePost} from './account-assets/golden-reactions.js?v=20261128-share2';
 
 const root = document.getElementById('winning-player');

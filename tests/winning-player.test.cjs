@@ -198,3 +198,13 @@ test('recording sharing keeps the published song preview and refuses external po
     const u=new URL(p.recordingShareURL({postUrl},'track-key'));assert.equal(u.origin,'https://goldenrama440.com');assert.equal(u.pathname,'/player/');assert.equal(u.searchParams.get('track'),'track-key');
   }
 });
+
+test('The Winning Race is a collection, separate from the Golden Rama playback queue', async()=>{
+  const f=await fullMount();
+  await f.button('Collections').dispatch('click');
+  assert.equal(f.all('a').filter(n=>n.href==='https://richrowrecords.com/winning-race/player/').length,1);
+  assert.ok(f.button('Browse Collaborations'));
+  await f.button('Artists').dispatch('click');
+  assert.equal(f.all('a').some(n=>n.href==='https://richrowrecords.com/winning-race/player/'),false);
+  assert.equal(f.all('audio').length,1);
+});
