@@ -13,3 +13,5 @@ After existing owner checks, dashboard links to both pages and publisher console
 ## Phase 5 — Preservation
 103/103 regressions passed. Site smoke passed for 185 local references. Catalog, membership, merch, motion, unified player and session module unchanged from main. No account or DNS changes.
 
+## Phase 6 — Release candidate
+105/105 tests, root JS syntax and smoke passed. Chrome 1440/768/390/320 passed routes, 26 local destinations, card, menus including Studio refresh, gallery assets and interactive date filters. Guest, simulated denial, allowed dashboard and sign out passed. Production build and live checks outstanding.

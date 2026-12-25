@@ -12,6 +12,15 @@
 apps.style.cssText='display:grid;border-bottom:1px solid currentColor;padding:8px';
 apps.innerHTML='<strong><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg> Apps</strong><a href="/app/">Golden Rama App</a><a href="/app/statistics/">App Statistics</a>';
 panel.prepend(apps);
+// Studio may replace all menu children after its navigation request finishes.
+window.addEventListener('rr:navigation',()=>{
+ if(nav.contains(wrap))return;
+ const rows=[...nav.children].filter(item=>item.tagName==='A');
+ panel.replaceChildren(apps,...rows.slice(3).filter(item=>!['/app/','/app/statistics/'].includes(item.pathname)));
+ nav.classList.remove('has-booking');
+ nav.append(wrap);
+ set(false);
+});
 wrap.append(toggle,panel);nav.append(wrap);const set=open=>{panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close more pages':'Open more pages');};toggle.onclick=()=>set(panel.hidden);wrap.addEventListener('focusout',e=>{if(!wrap.contains(e.relatedTarget))set(false);});nav.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){set(false);toggle.focus();}});document.addEventListener('click',e=>{if(!wrap.contains(e.target))set(false);});panel.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});})();
 
 // Homepage live takeover: it occupies no space while offline or unavailable.
