@@ -1,0 +1,3 @@
+## Phase 1 — Recovery
+Live index matched GitHub Pages main byte for byte. Cloudflare nameservers confirmed. Separate worktree protects dirty audit branch. Rich Row /apps/ uses four squares, featured artwork and paired actions. No statistics link on its hub or game page. Golden owner activity counts website traffic. App support and privacy exist, app showcase and statistics missing. Apple lookup matched com.goldenrama440.radio and Google Play title matched.
+
