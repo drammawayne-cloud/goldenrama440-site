@@ -10,3 +10,6 @@ Dated public reports, date filters, interactive download and rating charts, manu
 ## Phase 4 — Owner integration (partial)
 After existing owner checks, dashboard links to both pages and publisher consoles, displays verified release snapshot and accepts normalized aggregate CSV locally. No uploads or persistence. Anonymous live activity API returned 401. Module syntax passed.
 
+## Phase 5 — Preservation
+103/103 regressions passed. Site smoke passed for 185 local references. Catalog, membership, merch, motion, unified player and session module unchanged from main. No account or DNS changes.
+
