@@ -15,3 +15,5 @@ After existing owner checks, dashboard links to both pages and publisher console
 
 ## Phase 6 — Release candidate
 105/105 tests, root JS syntax and smoke passed. Chrome 1440/768/390/320 passed routes, 26 local destinations, card, menus including Studio refresh, gallery assets and interactive date filters. Guest, simulated denial, allowed dashboard and sign out passed. Production build and live checks outstanding.
+## Phase 6-live — Production verification and reporting handoff
+Deployed bc8ad03 to main via GitHub Pages. Both build and site safety succeeded. All 16 changed runtime assets matched production byte for byte. Live Chrome checks at all four widths passed with external requests isolated, including 26 local destinations and guest dashboard. Full project remains open for authenticated verification. Progress-only checkpoint on feature branch after deployment.
