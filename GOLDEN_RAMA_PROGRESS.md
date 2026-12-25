@@ -4,3 +4,6 @@ Live index matched GitHub Pages main byte for byte. Cloudflare nameservers confi
 ## Phase 2 — Showcase
 Added official Apple icon and four iPhone screenshots, paired store actions, homepage card and Apps column. All five JPEGs decoded as images, theme syntax passed. Apple ID 6834608827, Google package com.goldenrama440.radio.
 
+## Phase 3 — Public statistics (partial)
+Dated public reports, date filters, interactive download and rating charts, manual refresh script. Confirmed Play 10+ and Apple US one rating via source responses. Chart syntax passed.
+
