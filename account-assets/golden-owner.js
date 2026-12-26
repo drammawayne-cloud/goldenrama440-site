@@ -22,7 +22,7 @@ async function load(){const request=++generation;say('');try{if(!token()){root.r
  const report=el('div',{class:'app-report'});
  const stores=el('div',{class:'app-report',id:'store-reports','aria-live':'polite'},'Checking store report access…');
  api('store-report').then(async data=>{
-  const {renderPrivate}=await import('/app/statistics/private.js');
+  const {renderPrivate}=await import('/app/statistics/private.js?v=20261225-install');
   if(request===generation&&stores.isConnected)renderPrivate(stores,data);
  }).catch(e=>{
   if(request===generation)stores.textContent=e.status===403?'Store analytics require owner access.':'Store report PENDING.';
@@ -47,7 +47,7 @@ async function load(){const request=++generation;say('');try{if(!token()){root.r
  root.append(catalog?memberSelection(catalog.items):section('Member music','Catalog controls unavailable.'));
  if(!deletions)root.append(section('Account deletion requests','This list is unavailable. Refresh or check your permissions.'));
  else root.append(section('Account deletion requests',el('p',{class:'go-note'},'Complete requests within 7 days. Remove the Golden Rama account and associated personal data, handle website subscription cancellation, retain only legally required billing records, and send completion confirmation. Other Rich Row accounts need separate scoping.'),table(['Account','Requested','Due','Status'],deletions.items.map(d=>[d.email,date(d.requested_at),date(d.due_at),d.status]))));
- }catch(e){if(request!==generation)return;root.replaceChildren(el('h1',{},'Owner dashboard'),el('p',{role:'alert'},e.message),...(e.status===403?[link('Check artist access','/portal.html'),button('Switch account',()=>{clearSession();return load();})]:[]),button(e.status===401?'Sign in again':'Try again',e.status===401?login:load),link('My account','/account.html'));}}
+ }catch(e){if(request!==generation)return;root.replaceChildren(el('h1',{},'Owner dashboard'),el('p',{role:'alert'},e.message),...(e.status===403?[el('p',{class:'go-note'},'This account does not have dashboard access. Check your artist approval status or switch to an approved account. Private app analytics require owner access.'),link('Check artist access','/portal.html'),button('Switch account',()=>{clearSession();return load();})]:[]),button(e.status===401?'Sign in again':'Try again',e.status===401?login:load),link('My account','/account.html'));}}
 
 function memberSelection(items){
  const controls=items.map(item=>{
