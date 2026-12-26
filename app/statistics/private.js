@@ -84,6 +84,30 @@ export function renderPrivate(root, data) {
     },
     {},
   );
+  if (data.appleDaily) {
+    const labels = {
+      firstDownloads: "First-time downloads",
+      installations: "Installations",
+      sessions: "Sessions",
+    };
+    const keys = Object.fromEntries(
+      Object.entries(labels).filter(([key]) =>
+        Object.values(data.appleDaily).some((row) => row[key] != null),
+      ),
+    );
+    if (Object.keys(keys).length) {
+      const report = make("div", "");
+      root.append(
+        make("h3", "Apple · daily API reports"),
+        make(
+          "p",
+          "Published daily counts from Apple. Missing dates may be delayed or withheld. Usage data covers opt-in devices.",
+        ),
+        report,
+      );
+      chart(report, data.appleDaily, keys, {});
+    }
+  }
   if (data.playExport) {
     const labels = {
       deviceInstalls: "Daily device installs",
