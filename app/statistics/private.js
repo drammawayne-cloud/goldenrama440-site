@@ -9,6 +9,10 @@ export function renderPrivate(root, data) {
   };
   const a = data.applePeriod,
     g = data.playPeriod;
+  const capture = provider => {
+    const source=data.sources?.[provider];
+    return (source?.captured ?? data.captured)+(source?.archived?' · archived copy':'');
+  };
   const summary = make("div", "");
   summary.className = "metrics";
   for (const [label, value] of [
@@ -26,9 +30,8 @@ export function renderPrivate(root, data) {
     make("h3", "Store analytics · owner only"),
     make(
       "p",
-      "Publisher snapshot · " +
-        data.captured +
-        " · Fixed totals below. Each date filter changes its daily chart only. Missing and preliminary observations are omitted.",
+      "Verified reports · Apple " + capture("apple") + " · Google Play " + capture("play") +
+        " · Totals cover the stated reporting periods. Each date filter changes its daily chart only. Missing and preliminary observations are omitted.",
     ),
     make("h3", "App Store Connect · " + a.from + " to " + a.through),
     summary,
