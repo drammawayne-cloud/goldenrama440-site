@@ -22,7 +22,7 @@ async function load(){const request=++generation;say('');try{if(!token()){root.r
  const report=el('div',{class:'app-report'});
  const stores=el('div',{class:'app-report',id:'store-reports','aria-live':'polite'},'Checking store report access…');
  api('store-report').then(async data=>{
-  const {renderPrivate}=await import('/app/statistics/private.js?v=20261225-sources');
+  const {renderPrivate}=await import('/app/statistics/private.js?v=20261226-cloud');
   if(request===generation&&stores.isConnected)renderPrivate(stores,data);
  }).catch(e=>{
   if(request===generation)stores.textContent=e.status===403?'Store analytics require owner access.':'Store report PENDING.';

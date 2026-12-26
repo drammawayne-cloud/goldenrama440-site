@@ -34,3 +34,22 @@ test("isolated CSV parser preserves omitted values and rejects ambiguous rows", 
   ])
     assert.throws(() => parseReport(header + invalid));
 });
+test("Cloudflare public updates keep dated history without private fields or invented counts", async () => {
+  const { mergePublic } = await import("../app/statistics/cloud.js");
+  const local = JSON.parse(fs.readFileSync("app/statistics/public.json"));
+  const key = "2026-12-26",
+    row = local[key];
+  assert.deepEqual(mergePublic(local, {}), local);
+  assert.deepEqual(
+    mergePublic(
+      local,
+      {
+        [key]: { ...row, sessions: 0 },
+        "2026-02-31": row,
+        "2026-01-01": { ...row, ratings: null },
+      },
+      key,
+    ),
+    local,
+  );
+});

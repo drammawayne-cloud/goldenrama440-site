@@ -9,9 +9,12 @@ export function renderPrivate(root, data) {
   };
   const a = data.applePeriod,
     g = data.playPeriod;
-  const capture = provider => {
-    const source=data.sources?.[provider];
-    return (source?.captured ?? data.captured)+(source?.archived?' · archived copy':'');
+  const capture = (provider) => {
+    const source = data.sources?.[provider];
+    return (
+      (source?.captured ?? data.captured) +
+      (source?.archived ? " · archived copy" : "")
+    );
   };
   const summary = make("div", "");
   summary.className = "metrics";
@@ -30,7 +33,10 @@ export function renderPrivate(root, data) {
     make("h3", "Store analytics · owner only"),
     make(
       "p",
-      "Verified reports · Apple " + capture("apple") + " · Google Play " + capture("play") +
+      "Verified reports · Apple " +
+        capture("apple") +
+        " · Google Play " +
+        capture("play") +
         " · Totals cover the stated reporting periods. Each date filter changes its daily chart only. Missing and preliminary observations are omitted.",
     ),
     make("h3", "App Store Connect · " + a.from + " to " + a.through),
@@ -78,4 +84,32 @@ export function renderPrivate(root, data) {
     },
     {},
   );
+  if (data.playExport) {
+    const labels = {
+      deviceInstalls: "Daily device installs",
+      userInstalls: "Daily user installs",
+      activeInstalls: "Active device installs",
+      installEvents: "Install events",
+      totalUserInstalls: "Total user installs",
+      audience: "Installed audience",
+    };
+    const series = data.playExport.daily;
+    const selected = Object.fromEntries(
+      Object.entries(labels).filter(([k]) =>
+        Object.values(series).some((row) => row[k] != null),
+      ),
+    );
+    if (Object.keys(selected).length) {
+      const exported = make("div", "");
+      root.append(
+        make("h3", "Google Play export · " + data.playExport.captured),
+        make(
+          "p",
+          "Daily installation report from Google Cloud Storage. Dates reflect available reporting days.",
+        ),
+        exported,
+      );
+      chart(exported, series, selected, {});
+    }
+  }
 }
