@@ -1,0 +1,21 @@
+import {chart} from './chart.js'
+export function renderPrivate(root,data){
+ if(data.package!=='com.goldenrama440.radio')throw Error('Store report unavailable')
+ const make=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node}
+ const a=data.applePeriod,g=data.playPeriod
+ const summary=make('div','')
+ summary.className='metrics'
+ for(const [label,value] of [['First-time downloads',a.firstDownloads],['Installations · opt-in',a.installations],['Sessions · opt-in',a.sessions]]){
+ const item=make('article',label);item.append(make('strong',String(value??'PENDING')));summary.append(item)
+ }
+ const apple=make('div',''),play=make('div','')
+ root.replaceChildren(make('h3','Store analytics · owner only'),
+ make('p','Publisher snapshot · '+data.captured+' · Fixed totals below. Each date filter changes its daily chart only. Missing and preliminary observations are omitted.'),
+ make('h3','App Store Connect · '+a.from+' to '+a.through),summary,
+ make('p','Installation, session and active device counts cover users who opted in to sharing analytics.'),apple,
+ make('h3','Google Play Console · last '+g.days+' days at capture'),
+ make('p',g.deviceAcquisitions+' device acquisitions · '+g.monthlyActiveDevices+' monthly active devices'),
+ make('p','Daily and monthly active users count people who opened the app. Installed audience measures users with the app installed. These measures overlap and should not be added.'),play)
+ chart(apple,data.apple,{firstDownloads:'First-time downloads',installations:'Installations',sessions:'Sessions',activeDevices:'Active devices'}, {})
+ chart(play,data.play,{dau:'Daily active users',mau:'Monthly active users',audience:'Installed audience'}, {})
+}

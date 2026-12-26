@@ -16,13 +16,21 @@ function table(headers,rows){return el('div',{class:'go-table-wrap'},el('table',
 const stats=items=>el('div',{class:'go-stats'},items.map(([label,value,note])=>el('article',{class:'go-stat'},el('span',{},label),el('strong',{},number(value)),note?el('span',{},note):null)));
 function section(title,...children){return el('section',{class:'go-section'},el('h2',{},title),...children);}
 async function load(){const request=++generation;say('');try{if(!token()){root.replaceChildren(el('p',{class:'gp-eyebrow'},'PRIVATE ARTIST & MANAGER ACCESS'),el('h1',{},'Your audience. Your business.'),el('p',{class:'gp-copy'},'Sign in with your approved Golden Rama artist or manager account to see subscribers and website activity.'),button('Sign in',login),link('Post Now','/post-now/'));return;}
- const [a,m,catalog,deletions]=await Promise.all([api('activity?days='+days),api('subscribers?page='+page+'&search='+encodeURIComponent(search)),api('golden-library/catalog'),api('golden-account/deletion-requests')]);if(request!==generation)return;
+ const optional=promise=>promise.catch(e=>{if(e.status===401)throw e;return null;});
+ const [a,m,catalog,deletions]=await Promise.all([api('activity?days='+days),api('subscribers?page='+page+'&search='+encodeURIComponent(search)),optional(api('golden-library/catalog')),optional(api('golden-account/deletion-requests'))]);if(request!==generation)return;
  root.replaceChildren(el('p',{class:'gp-eyebrow'},'GOLDEN RAMA / PRIVATE OWNER DASHBOARD'),el('h1',{},'Your audience. In view.'),el('div',{class:'gp-actions'},link('Post Now','/post-now/'),link('View website','/'),link('Settings & team','/settings.html'),button('Refresh',load),button('Sign out',()=>{clearSession();return load();})));
  const report=el('div',{class:'app-report'});
+ const stores=el('div',{class:'app-report',id:'store-reports','aria-live':'polite'},'Checking store report access…');
+ api('store-report').then(async data=>{
+  const {renderPrivate}=await import('/app/statistics/private.js');
+  if(request===generation&&stores.isConnected)renderPrivate(stores,data);
+ }).catch(e=>{
+  if(request===generation)stores.textContent=e.status===403?'Store analytics require owner access.':'Store report PENDING.';
+ });
  root.append(section('Golden Rama Radio',
   el('div',{class:'gp-actions'},link('Golden Rama App','/app/'),link('App Statistics','/app/statistics/'),link('Manage iOS','https://appstoreconnect.apple.com/apps/6834608827/distribution'),link('Google Play Console','https://play.google.com/console/')),
   el('p',{class:'go-note'},'Verified 25 Dec 2026 · iOS 1.0.0 Ready for Distribution · Android listed on Google Play, version PENDING · 10+ lifetime Play downloads.'),
-  el('details',{},el('summary',{},'Private performance report'),
+  stores,el('details',{},el('summary',{},'Private performance report'),
    el('p',{},'Load one authorized daily aggregate CSV for com.goldenrama440.radio. Use one platform per file. Leave unavailable values blank. Reports stay in this tab and clear on dashboard refresh.'),
    el('code',{style:'overflow-wrap:anywhere'},'package,date,downloads,installations,active_users,sessions'),
    el('p',{},'Use YYYY-MM-DD dates. Sessions measure engagement. Imported figures are not independently verified.'),
@@ -36,9 +44,10 @@ async function load(){const request=++generation;say('');try{if(!token()){root.r
  const memberRows=m.items.map(x=>[el('span',{},x.name||'Member',el('small',{},x.email||'No email')),x.plan?'Tier '+x.plan.toUpperCase():'No active plan',el('div',{},x.subscriptions.length?x.subscriptions.map(s=>el('div',{class:'go-subscription'},(s.provider==='apple'?'Apple':'Website')+' · Tier '+String(s.plan).toUpperCase()+' · '+s.status,el('small',{},'Access through '+date(s.expires_at)))):'No subscription recorded'),date(x.joined_at)]);
  const nav=el('div',{class:'gp-actions'},el('span',{},number(m.matching)+' matching accounts · Page '+(page+1)));if(page>0)nav.append(button('Previous',()=>{page--;return load();}));if((page+1)*50<m.matching)nav.append(button('Next',()=>{page++;return load();}));root.append(section('Subscriber list',form,table(['Member','Current access','Subscriptions','Joined'],memberRows),nav));
  root.append(bookingInbox());
- root.append(memberSelection(catalog.items));
- root.append(section('Account deletion requests',el('p',{class:'go-note'},'Complete requests within 7 days. Remove the Golden Rama account and associated personal data, handle website subscription cancellation, retain only legally required billing records, and send completion confirmation. Other Rich Row accounts need separate scoping.'),table(['Account','Requested','Due','Status'],deletions.items.map(d=>[d.email,date(d.requested_at),date(d.due_at),d.status]))));
- }catch(e){if(request!==generation)return;root.replaceChildren(el('h1',{},'Owner dashboard'),el('p',{role:'alert'},e.message),button(e.status===401?'Sign in again':'Try again',e.status===401?login:load),link('My account','/account.html'));}}
+ root.append(catalog?memberSelection(catalog.items):section('Member music','Catalog controls unavailable.'));
+ if(!deletions)root.append(section('Account deletion requests','This list is unavailable. Refresh or check your permissions.'));
+ else root.append(section('Account deletion requests',el('p',{class:'go-note'},'Complete requests within 7 days. Remove the Golden Rama account and associated personal data, handle website subscription cancellation, retain only legally required billing records, and send completion confirmation. Other Rich Row accounts need separate scoping.'),table(['Account','Requested','Due','Status'],deletions.items.map(d=>[d.email,date(d.requested_at),date(d.due_at),d.status]))));
+ }catch(e){if(request!==generation)return;root.replaceChildren(el('h1',{},'Owner dashboard'),el('p',{role:'alert'},e.message),...(e.status===403?[link('Check artist access','/portal.html'),button('Switch account',()=>{clearSession();return load();})]:[]),button(e.status===401?'Sign in again':'Try again',e.status===401?login:load),link('My account','/account.html'));}}
 
 function memberSelection(items){
  const controls=items.map(item=>{
@@ -53,6 +62,9 @@ function memberSelection(items){
  });
  return section('Member music access',el('p',{class:'go-note'},'Tier A includes all 26 member recordings. Select the songs Tier B may stream. Tier C includes previews. Membership does not include downloads; the 24 purchased releases stay separate.'),el('div',{class:'go-selection-grid'},...controls));
 }
+window.addEventListener('pagehide',()=>{generation++;root.replaceChildren();});
+window.addEventListener('pageshow',e=>{if(e.persisted)void load();});
+window.addEventListener('storage',e=>{if(e.key==='rr_member_session'||e.key===null){generation++;root.replaceChildren();location.reload();}});
 void load();
 
 function bookingInbox(){
