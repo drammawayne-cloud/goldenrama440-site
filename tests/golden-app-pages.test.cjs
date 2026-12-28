@@ -10,7 +10,10 @@ test("official store identifiers, store assets and public metric boundaries", ()
     assert.ok(fs.statSync("app/" + image + ".jpg").size > 1000);
   }
   for (const file of ['index.html','artist-theme.js','app/index.html']) {
-    assert.doesNotMatch(fs.readFileSync(file,'utf8'), /href="\/app\/statistics\//);
+    const markup = fs.readFileSync(file,'utf8');
+    assert.equal((markup.match(/href="\/app\/statistics\/"/g)||[]).length, file==='app/index.html'?2:1);
+    assert.match(markup,/Owner sign-in required/);
+    assert.doesNotMatch(markup,/public\.json|golden-owner\/store-report/);
   }
   for (const file of ['public.js','public.json','cloud.js']) {
     assert.equal(fs.existsSync('app/statistics/'+file),false);

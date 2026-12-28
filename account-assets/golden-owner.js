@@ -15,7 +15,7 @@ async function login(){return openGoldenSignIn({role:'artist',onSuccess:()=>load
 function table(headers,rows){return el('div',{class:'go-table-wrap'},el('table',{class:'go-table'},el('thead',{},el('tr',{},headers.map(h=>el('th',{scope:'col'},h)))),el('tbody',{},rows.length?rows.map(row=>el('tr',{},row.map(c=>el('td',{},c)))):el('tr',{},el('td',{colSpan:headers.length},'No activity recorded for this period.')))));}
 const stats=items=>el('div',{class:'go-stats'},items.map(([label,value,note])=>el('article',{class:'go-stat'},el('span',{},label),el('strong',{},number(value)),note?el('span',{},note):null)));
 function section(title,...children){return el('section',{class:'go-section'},el('h2',{},title),...children);}
-async function load(){const request=++generation;root.replaceChildren();say('');try{if(!token()){root.replaceChildren(el('p',{class:'gp-eyebrow'},'PRIVATE OWNER ACCESS'),el('h1',{},'Your audience. Your business.'),el('p',{class:'gp-copy'},'Sign in with an authorized Golden Rama owner account.'),button('Sign in',login),link('Post Now','/post-now/'));return;}
+async function load(){const request=++generation;root.replaceChildren();say('');try{if(!token()){root.replaceChildren(el('p',{class:'gp-eyebrow'},'PRIVATE OWNER ACCESS'),el('h1',{},root.hasAttribute('data-statistics-only')?'App Statistics':'Your audience. Your business.'),el('p',{class:'gp-copy'},'Sign in with an authorized Golden Rama owner account.'),button('Sign in',login),root.hasAttribute('data-statistics-only')?link('Back to the app','/app/'):link('Post Now','/post-now/'));return;}
  if(root.hasAttribute('data-statistics-only')){
   const data=await api('store-report');
   const {renderPrivate}=await import('/app/statistics/private.js?v=20261226-apple');
