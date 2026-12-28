@@ -5,7 +5,7 @@ Live index matched GitHub Pages main byte for byte. Cloudflare nameservers confi
 Added official Apple icon and four iPhone screenshots, paired store actions, homepage card and Apps column. All five JPEGs decoded as images, theme syntax passed. Apple ID 6834608827, Google package com.goldenrama440.radio.
 
 ## Phase 3 — Public statistics (partial)
-Dated public reports, date filters, interactive download and rating charts, manual refresh script. Confirmed Play 10+ and Apple US one rating via source responses. Chart syntax passed.
+Dated public reports, date filters, interactive download and rating charts, manual refresh script. Storefront checks retired from public display. Chart syntax passed.
 
 ## Phase 4 — Owner integration (partial)
 After existing owner checks, dashboard links to both pages and publisher consoles, displays verified release snapshot and accepts normalized aggregate CSV locally. No uploads or persistence. Anonymous live activity API returned 401. Module syntax passed.

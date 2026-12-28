@@ -9,11 +9,16 @@ test("official store identifiers, store assets and public metric boundaries", ()
     assert.ok(html.includes("/app/" + image + ".jpg"));
     assert.ok(fs.statSync("app/" + image + ".jpg").size > 1000);
   }
-  const data = JSON.parse(fs.readFileSync("app/statistics/public.json"));
-  for (const row of Object.values(data))
-    assert.deepEqual(Object.keys(row).sort(), ["ios", "minimum", "ratings"]);
-  assert.equal(data["2026-12-25"].minimum, 10);
-  assert.equal(data["2026-12-25"].ratings, 1);
+  for (const file of ['index.html','artist-theme.js','app/index.html']) {
+    assert.doesNotMatch(fs.readFileSync(file,'utf8'), /href="\/app\/statistics\//);
+  }
+  for (const file of ['public.js','public.json','cloud.js']) {
+    assert.equal(fs.existsSync('app/statistics/'+file),false);
+  }
+  const page=fs.readFileSync('app/statistics/index.html','utf8');
+  assert.match(page,/data-statistics-only/);
+  assert.match(page,/noindex/);
+  assert.doesNotMatch(page,/public.json|lifetime downloads|App Store ratings/);
 });
 test("isolated CSV parser preserves omitted values and rejects ambiguous rows", async () => {
   const { parseReport } = await import("../app/statistics/owner.js");
@@ -34,22 +39,9 @@ test("isolated CSV parser preserves omitted values and rejects ambiguous rows", 
   ])
     assert.throws(() => parseReport(header + invalid));
 });
-test("Cloudflare public updates keep dated history without private fields or invented counts", async () => {
-  const { mergePublic } = await import("../app/statistics/cloud.js");
-  const local = JSON.parse(fs.readFileSync("app/statistics/public.json"));
-  const key = "2026-12-26",
-    row = local[key];
-  assert.deepEqual(mergePublic(local, {}), local);
-  assert.deepEqual(
-    mergePublic(
-      local,
-      {
-        [key]: { ...row, sessions: 0 },
-        "2026-02-31": row,
-        "2026-01-01": { ...row, ratings: null },
-      },
-      key,
-    ),
-    local,
-  );
+test('statistics page shares the owner session and waits for authorization',()=>{
+ const src=fs.readFileSync('account-assets/golden-owner.js','utf8');
+ const stats=src.slice(src.indexOf("if(root.hasAttribute('data-statistics-only')"),src.indexOf('const optional='));
+ assert.match(stats,/await api\('store-report'\)[\s\S]*request!==generation[\s\S]*renderPrivate\(reports,data\)/);
+ assert.doesNotMatch(src,/public.json|@gmail.com|lifetime Play downloads/);
 });
